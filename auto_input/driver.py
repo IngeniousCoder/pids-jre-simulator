@@ -836,6 +836,8 @@ class AutoDriver:
         # exists on no shipped line, and the except below swallowed every miss, so the
         # bump was silently inert on every route (route_loader CONTRACT: nothing else
         # resolves audio paths; critical_lessons.md §4).
+        if self.sim.route_data.get("pids_only"):
+            return set()
         pa_dir = Path(self.sim.audio_root) / "pa"
         long_set: set = set()
         candidates = probed = 0

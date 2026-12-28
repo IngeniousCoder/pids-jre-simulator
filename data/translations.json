@@ -1044,5 +1044,269 @@
     "岡本": {
         "furigana": "おかもと",
         "english": "Okamoto"
+    },
+    "三河島": {
+        "furigana": "みかわしま",
+        "english": "Mikawashima"
+    },
+    "南千住": {
+        "furigana": "みなみせんじゅ",
+        "english": "Minami-Senju"
+    },
+    "北千住": {
+        "furigana": "きたせんじゅ",
+        "english": "Kita-Senju"
+    },
+    "松戸": {
+        "furigana": "まつど",
+        "english": "Matsudo"
+    },
+    "柏": {
+        "furigana": "かしわ",
+        "english": "Kashiwa"
+    },
+    "我孫子": {
+        "furigana": "あびこ",
+        "english": "Abiko"
+    },
+    "天王台": {
+        "furigana": "てんのうだい",
+        "english": "Tennōdai"
+    },
+    "取手": {
+        "furigana": "とりで",
+        "english": "Toride"
+    },
+    "藤代": {
+        "furigana": "ふじしろ",
+        "english": "Fujishiro"
+    },
+    "龍ケ崎市": {
+        "furigana": "りゅうがさきし",
+        "english": "Ryūgasakishi"
+    },
+    "牛久": {
+        "furigana": "うしく",
+        "english": "Ushiku"
+    },
+    "ひたち野 うしく": {
+        "furigana": "ひたちのうしく",
+        "english": "Hitachino-Ushiku"
+    },
+    "荒川沖": {
+        "furigana": "あらかわおき",
+        "english": "Arakawaoki"
+    },
+    "土浦": {
+        "furigana": "つちうら",
+        "english": "Tsuchiura"
+    },
+    "神立": {
+        "furigana": "かんだつ",
+        "english": "Kandatsu"
+    },
+    "高浜": {
+        "furigana": "たかはま",
+        "english": "Takahama"
+    },
+    "石岡": {
+        "furigana": "いしおか",
+        "english": "Ishioka"
+    },
+    "羽鳥": {
+        "furigana": "はとり",
+        "english": "Hatori"
+    },
+    "岩間": {
+        "furigana": "いわま",
+        "english": "Iwama"
+    },
+    "友部": {
+        "furigana": "ともべ",
+        "english": "Tomobe"
+    },
+    "内原": {
+        "furigana": "うちはら",
+        "english": "Uchihara"
+    },
+    "赤塚": {
+        "furigana": "あかつか",
+        "english": "Akatsuka"
+    },
+    "水戸": {
+        "furigana": "みと",
+        "english": "Mito"
+    },
+    "勝田": {
+        "furigana": "かつた",
+        "english": "Katsuta"
+    },
+    "西船橋": {
+        "furigana": "にしふなばし",
+        "english": "Nishi-Funabashi"
+    },
+    "船橋法典": {
+        "furigana": "ふなばしほうてん",
+        "english": "Funabashihōten"
+    },
+    "市川大野": {
+        "furigana": "いちかわおおの",
+        "english": "Ichikawaōno"
+    },
+    "東松戸": {
+        "furigana": "ひがしまつど",
+        "english": "Higashi-Matsudo"
+    },
+    "新八柱": {
+        "furigana": "しんやはしら",
+        "english": "Shin-Yahashira"
+    },
+    "新松戸": {
+        "furigana": "しんまつど",
+        "english": "Shim-Matsudo"
+    },
+    "南流山": {
+        "furigana": "みなみながれやま",
+        "english": "Minami-Nagareyama"
+    },
+    "三郷": {
+        "furigana": "みさと",
+        "english": "Misato"
+    },
+    "新三郷": {
+        "furigana": "しんみさと",
+        "english": "Shim-Misato"
+    },
+    "吉川美南": {
+        "furigana": "よしかわみなみ",
+        "english": "Yoshikawaminami"
+    },
+    "吉川": {
+        "furigana": "よしかわ",
+        "english": "Yoshikawa"
+    },
+    "越谷 レイクタウン": {
+        "furigana": "こしがやれいくたうん",
+        "english": "Koshigaya-Laketown"
+    },
+    "南越谷": {
+        "furigana": "みなみこしがや",
+        "english": "Minami-Koshigaya"
+    },
+    "東川口": {
+        "furigana": "ひがしかわぐち",
+        "english": "Higashi-Kawaguchi"
+    },
+    "東浦和": {
+        "furigana": "ひがしうらわ",
+        "english": "Higashi-Urawa"
+    },
+    "西浦和": {
+        "furigana": "にしうらわ",
+        "english": "Nishi-Urawa"
+    },
+    "北朝霞": {
+        "furigana": "きたあさか",
+        "english": "Kita-Asaka"
+    },
+    "新座": {
+        "furigana": "にいざ",
+        "english": "Niiza"
+    },
+    "東所沢": {
+        "furigana": "ひがしところざわ",
+        "english": "Higashi-Tokorozawa"
+    },
+    "新秋津": {
+        "furigana": "しんあきつ",
+        "english": "Shin-Akitsu"
+    },
+    "新小平": {
+        "furigana": "しんこだいら",
+        "english": "Shin-Kodaira"
+    },
+    "北府中": {
+        "furigana": "きたふちゅう",
+        "english": "Kita-Fuchū"
+    },
+    "仙台": {
+        "furigana": "せんだい",
+        "english": "Sendai"
+    },
+    "東照宮": {
+        "furigana": "とうしょうぐう",
+        "english": "Tōshōgū"
+    },
+    "北仙台": {
+        "furigana": "きたせんだい",
+        "english": "Kita-Sendai"
+    },
+    "北山": {
+        "furigana": "きたやま",
+        "english": "Kitayama"
+    },
+    "東北福祉大前": {
+        "furigana": "とうほくふくしだいまえ",
+        "english": "Tōhokufukushidaimae"
+    },
+    "国見": {
+        "furigana": "くにみ",
+        "english": "Kunimi"
+    },
+    "葛岡": {
+        "furigana": "くずおか",
+        "english": "Kuzuoka"
+    },
+    "陸前落合": {
+        "furigana": "りくぜんおちあい",
+        "english": "Rikuzen-Ochiai"
+    },
+    "愛子": {
+        "furigana": "あやし",
+        "english": "Ayashi"
+    },
+    "陸前白沢": {
+        "furigana": "りくぜんしらさわ",
+        "english": "Rikuzen-Shirasawa"
+    },
+    "熊ケ根": {
+        "furigana": "くまがね",
+        "english": "Kumagane"
+    },
+    "作並": {
+        "furigana": "さくなみ",
+        "english": "Sakunami"
+    },
+    "奥新川": {
+        "furigana": "おくにっかわ",
+        "english": "Okunikkawa"
+    },
+    "面白山高原": {
+        "furigana": "おもしろやまこうげん",
+        "english": "Omoshiroyama-Kōgen"
+    },
+    "山寺": {
+        "furigana": "やまでら",
+        "english": "Yamadera"
+    },
+    "高瀬": {
+        "furigana": "たかせ",
+        "english": "Takase"
+    },
+    "楯山": {
+        "furigana": "たてやま",
+        "english": "Tateyama"
+    },
+    "羽前千歳": {
+        "furigana": "うぜんちとせ",
+        "english": "Uzen-Chitose"
+    },
+    "北山形": {
+        "furigana": "きたやまがた",
+        "english": "Kita-Yamagata"
+    },
+    "山形": {
+        "furigana": "やまがた",
+        "english": "Yamagata"
     }
 }

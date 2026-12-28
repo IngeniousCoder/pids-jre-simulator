@@ -1,0 +1,207 @@
+{
+    "route": "武蔵野線",
+    "line_code": "JM",
+    "model": "e235_1000",
+    "pids_only": true,
+    "color": [
+        241,
+        90,
+        34
+    ],
+    "contrast_color": [
+        0,
+        92,
+        0
+    ],
+    "type_color": [
+        0,
+        0,
+        0
+    ],
+    "type": "各駅停車",
+    "direction": "上り",
+    "remarks": "0854E 08:39→10:11",
+    "dest": "東所沢",
+    "stops": [
+        {
+            "name": "東京",
+            "pa": [],
+            "time": 0,
+            "sta_code": "JE01"
+        },
+        {
+            "name": "八丁堀",
+            "pa": [],
+            "time": 2,
+            "sta_code": "JE02"
+        },
+        {
+            "name": "越中島",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JE03"
+        },
+        {
+            "name": "潮見",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JE04"
+        },
+        {
+            "name": "新木場",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JE05"
+        },
+        {
+            "name": "葛西臨海公園",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JE06"
+        },
+        {
+            "name": "舞浜",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JE07"
+        },
+        {
+            "name": "新浦安",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JE08"
+        },
+        {
+            "name": "市川塩浜",
+            "pa": [],
+            "time": 2,
+            "sta_code": "JE09"
+        },
+        {
+            "name": "西船橋",
+            "pa": [],
+            "time": 6,
+            "sta_code": "JM10"
+        },
+        {
+            "name": "船橋法典",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM11"
+        },
+        {
+            "name": "市川大野",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM12"
+        },
+        {
+            "name": "東松戸",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM13"
+        },
+        {
+            "name": "新八柱",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM14"
+        },
+        {
+            "name": "新松戸",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM15"
+        },
+        {
+            "name": "南流山",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM16"
+        },
+        {
+            "name": "三郷",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM17"
+        },
+        {
+            "name": "新三郷",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM18"
+        },
+        {
+            "name": "吉川美南",
+            "pa": [],
+            "time": 2,
+            "sta_code": "JM19"
+        },
+        {
+            "name": "吉川",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM20"
+        },
+        {
+            "name": "越谷 レイクタウン",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM21"
+        },
+        {
+            "name": "南越谷",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM22"
+        },
+        {
+            "name": "東川口",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM23"
+        },
+        {
+            "name": "東浦和",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM24"
+        },
+        {
+            "name": "南浦和",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM25"
+        },
+        {
+            "name": "武蔵浦和",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM26"
+        },
+        {
+            "name": "西浦和",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JM27"
+        },
+        {
+            "name": "北朝霞",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM28"
+        },
+        {
+            "name": "新座",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM29"
+        },
+        {
+            "name": "東所沢",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JM30"
+        }
+    ]
+}

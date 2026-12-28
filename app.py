@@ -207,6 +207,8 @@ class PASimulator:
         # model's window dims) and the display instances below.
         self._train_model = get_train_model(model)
         self._load_route_data()
+        self.pids_only: bool = bool(self.route_data.get("pids_only", False))
+        self.has_sta: bool = any(bool(s.get("sta")) for s in self.stops)
         # The departure-bell box's own window, when there is one. `_init_pygame`
         # opens it for the real app; preview and tutorial leave it None, and every
         # site that touches it is written to treat None as "no box".
@@ -227,7 +229,7 @@ class PASimulator:
         self.dest_stop_idx = dest_stop_index(self.stops, self.dest)
 
         # Initialize components
-        self.audio = _SilentAudio() if preview else AudioPlayer(self.audio_root, self.stops)
+        self.audio = _SilentAudio() if (preview or (self.pids_only and not self.has_sta)) else AudioPlayer(self.audio_root, self.stops)
         self.upper = self._train_model.upper_cls(self.screen, self.route_data, self.stops, audio=self.audio)
         # Lower shares the upper's mode_cycler — modes stay in lockstep, no
         # parallel timer. set_state below binds the state reference; lower
@@ -421,7 +423,15 @@ class PASimulator:
         else:
             self.zoom = window_utils.pick_default_zoom(cw, ch, work_w, work_h)
         self.window = pygame.display.set_mode((cw * self.zoom, ch * self.zoom), pygame.RESIZABLE)
-        pygame.display.set_caption("PIDS Preview  —  PageDown=PA  PageUp=Mode  ←/→=Jump  ESC=Quit" if self.preview else "PA Simulator")
+        if self.preview:
+            caption = "PIDS Preview  —  PageDown=PA  PageUp=Mode  ←/→=Jump  ESC=Quit"
+        elif self.pids_only and self.has_sta:
+            caption = "PA Simulator [NO PA · STA]"
+        elif self.pids_only:
+            caption = "PA Simulator [NO AUDIO]"
+        else:
+            caption = "PA Simulator"
+        pygame.display.set_caption(caption)
 
         if not self.preview:
             # Set window position (real app only; preview uses default placement)
@@ -574,6 +584,8 @@ class PASimulator:
             stops=self.stops,
             save_notice=getattr(self, "last_save", None),
             zoom=self.zoom,  # the band maps the pointer in, and the QR popup out, by the window's scale
+            pids_only=self.pids_only,
+            has_sta=self.has_sta,
         )
 
     def _handle_band_click(self, pos) -> None:

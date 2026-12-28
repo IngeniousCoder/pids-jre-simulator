@@ -1,0 +1,137 @@
+{
+    "route": "仙山線",
+    "line_code": "SZ",
+    "model": "e235_1000",
+    "pids_only": true,
+    "color": [
+        0,
+        148,
+        86
+    ],
+    "type": "普通",
+    "direction": "下り",
+    "remarks": "0825M 08:18→09:45",
+    "dest": "山形",
+    "stops": [
+        {
+            "name": "仙台",
+            "pa": [],
+            "time": 0,
+            "sta_code": null
+        },
+        {
+            "name": "東照宮",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        },
+        {
+            "name": "北仙台",
+            "pa": [],
+            "time": 3,
+            "sta_code": null
+        },
+        {
+            "name": "北山",
+            "pa": [],
+            "time": 3,
+            "sta_code": null
+        },
+        {
+            "name": "東北福祉大前",
+            "pa": [],
+            "time": 2,
+            "sta_code": null
+        },
+        {
+            "name": "国見",
+            "pa": [],
+            "time": 3,
+            "sta_code": null
+        },
+        {
+            "name": "葛岡",
+            "pa": [],
+            "time": 3,
+            "sta_code": null
+        },
+        {
+            "name": "陸前落合",
+            "pa": [],
+            "time": 3,
+            "sta_code": null
+        },
+        {
+            "name": "愛子",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        },
+        {
+            "name": "陸前白沢",
+            "pa": [],
+            "time": 6,
+            "sta_code": null
+        },
+        {
+            "name": "熊ケ根",
+            "pa": [],
+            "time": 5,
+            "sta_code": null
+        },
+        {
+            "name": "作並",
+            "pa": [],
+            "time": 7,
+            "sta_code": null
+        },
+        {
+            "name": "奥新川",
+            "pa": [],
+            "time": 6,
+            "sta_code": null
+        },
+        {
+            "name": "面白山高原",
+            "pa": [],
+            "time": 8,
+            "sta_code": null
+        },
+        {
+            "name": "山寺",
+            "pa": [],
+            "time": 8,
+            "sta_code": null
+        },
+        {
+            "name": "高瀬",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        },
+        {
+            "name": "楯山",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        },
+        {
+            "name": "羽前千歳",
+            "pa": [],
+            "time": 5,
+            "sta_code": null
+        },
+        {
+            "name": "北山形",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        },
+        {
+            "name": "山形",
+            "pa": [],
+            "time": 4,
+            "sta_code": null
+        }
+    ]
+}

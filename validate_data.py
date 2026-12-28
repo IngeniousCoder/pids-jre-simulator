@@ -60,7 +60,7 @@ VALID_DIRECTIONS = {"上り", "下り", "南行", "北行", "内回り", "外回
 VALID_LINE_CATEGORIES = {"jr_east", "shinkansen", "non_jr"}
 # Active-line badge codes (route-level `line_code`) — drives the transfer-info
 # active-line filter. See docs/DATA_FORMAT.md § Route-Level Fields.
-VALID_LINE_CODES = {"JY", "JK", "JC", "JO", "JU", "JT", "JJ", "JE", "JN", "JA"}
+VALID_LINE_CODES = {"JY", "JK", "JC", "JO", "JU", "JT", "JJ", "JE", "JN", "JA", "JM", "SZ"}
 # UI-chrome locales every data/translations_app.json key must carry.
 APP_LOCALES = ("en", "zh_HK", "zh_CN")
 
@@ -379,7 +379,7 @@ _KANJI = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
 # editorial decision, not a spelling: 葛西臨海公園 was Kasairinkaikōen and JR East
 # now writes Park (author, 2026-08-01); 自治医大 abbreviates 自治医科大学 and takes
 # the university's own English name over Jichi-idai (author, 2026-08-20).
-_TRANSLATED_NAMES = {"葛西臨海公園", "成田空港", "空港第2ビル", "自治医大"}
+_TRANSLATED_NAMES = {"葛西臨海公園", "成田空港", "空港第2ビル", "自治医大", "越谷 レイクタウン"}
 
 
 class _Unromanizable(Exception):
@@ -435,6 +435,7 @@ def _romanize_kana(kana: str) -> tuple[str, str | None]:
             prev, tail = merged[-1], merged[-1][-1]
             if syl == "u" and tail in ("o", "u"):
                 merged[-1] = prev[:-1] + _MACRON[tail]
+                ambiguous = True
                 continue
             if syl == tail and tail in ("a", "o", "e"):
                 merged[-1] = prev[:-1] + _MACRON[tail]
@@ -585,6 +586,7 @@ def check_route(route_path: Path, translations: dict, train_types: dict, issues:
             issues.append((rel, f"pre_stops[{i}] {psname}: no translations.json entry — renders as tofu in English mode"))
 
     # Stop-level
+    pids_only = bool(data.get("pids_only", False))
     stops = data.get("stops", [])
     for i, stop in enumerate(stops):
         name = stop.get("name", "?")
@@ -596,7 +598,7 @@ def check_route(route_path: Path, translations: dict, train_types: dict, issues:
             issues.append((rel, f"[{i}] {name}: missing required 'pa' field"))
             continue  # downstream rules depend on pa
 
-        is_passing = stop["pa"] == [] and not is_first
+        is_passing = (("time" not in stop) if pids_only else (stop["pa"] == [])) and not is_first
 
         # sta_code presence + no _XX suffix (shape)
         if "sta_code" not in stop:
@@ -649,8 +651,8 @@ def check_route(route_path: Path, translations: dict, train_types: dict, issues:
             issues.append((rel, f"audio_root {shown} escapes audio/ (resolves to {resolved})"))
         elif not resolved.is_dir():
             issues.append((rel, f"audio_root {shown} is not a directory ({resolved})"))
-        elif not fixture and not (resolved / "pa").is_dir() and not (resolved / "sta").is_dir():
-            # Fixtures are exempt: _mock/main ships no audio at all (preview uses _SilentAudio).
+        elif not fixture and not pids_only and not (resolved / "pa").is_dir() and not (resolved / "sta").is_dir():
+            # Fixtures and pids_only routes are exempt: neither ships audio.
             issues.append((rel, f"audio_root {shown} holds neither pa/ nor sta/ ({resolved})"))
 
     # Audio file references (cross-ref)
@@ -661,12 +663,13 @@ def check_route(route_path: Path, translations: dict, train_types: dict, issues:
         pa_dir = audio_dir / "pa"
         sta_dir = audio_dir / "sta"
         for i, stop in enumerate(stops):
-            for track in stop.get("pa") or []:
-                if track and not (pa_dir / f"{track}.mp3").exists():
-                    issues.append((rel, f"[{i}] {stop.get('name')}: pa/{track}.mp3 missing"))
-            for track in stop.get("pa_at_station") or []:
-                if track and not (pa_dir / f"{track}.mp3").exists():
-                    issues.append((rel, f"[{i}] {stop.get('name')}: pa/{track}.mp3 (at-station) missing"))
+            if not pids_only:
+                for track in stop.get("pa") or []:
+                    if track and not (pa_dir / f"{track}.mp3").exists():
+                        issues.append((rel, f"[{i}] {stop.get('name')}: pa/{track}.mp3 missing"))
+                for track in stop.get("pa_at_station") or []:
+                    if track and not (pa_dir / f"{track}.mp3").exists():
+                        issues.append((rel, f"[{i}] {stop.get('name')}: pa/{track}.mp3 (at-station) missing"))
             for track in stop.get("sta") or []:
                 if track and not (sta_dir / f"{track}.mp3").exists():
                     issues.append((rel, f"[{i}] {stop.get('name')}: sta/{track}.mp3 missing"))
@@ -860,7 +863,7 @@ def _skip_segments(stops: list):
     """Yield (from_name, to_name, [passed names], time) for each run of passing stations."""
     prev, run = None, []
     for i, stop in enumerate(stops):
-        stopping = bool(stop.get("pa")) or i == 0
+        stopping = bool(stop.get("pa")) or stop.get("time") is not None or i == 0
         if not stopping and "time" not in stop:
             run.append(stop.get("name"))
             continue
@@ -885,7 +888,7 @@ def _reference_sum(ref_stops: list, a: str, b: str, run: list):
     total = 0
     for k in range(i + 1, j + 1):
         s = ref_stops[k]
-        if not (bool(s.get("pa")) or k == 0) or s.get("time") is None:
+        if not (bool(s.get("pa")) or s.get("time") is not None or k == 0) or s.get("time") is None:
             return None
         total += s["time"]
     return total
@@ -977,7 +980,7 @@ def _hop_sequence(stops: list):
     """Ordered [(unordered-pair key, time)] for consecutive STOPPING pairs."""
     out, prev = [], None
     for i, stop in enumerate(stops):
-        if not (bool(stop.get("pa")) or i == 0):
+        if not (bool(stop.get("pa")) or stop.get("time") is not None or i == 0):
             prev = None  # a skip breaks the consecutive-pair chain
             continue
         if prev is not None and stop.get("time") is not None:

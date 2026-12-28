@@ -31,6 +31,9 @@
         "english": "Commuter Special Rapid",
         "english_short": "Comm. Sp. Rapid"
     },
+    "特別快速": {
+        "english": "Special Rapid"
+    },
     "特急": {
         "english": "Limited Express"
     },

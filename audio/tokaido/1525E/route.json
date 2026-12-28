@@ -1,0 +1,173 @@
+{
+    "route": "東海道線",
+    "line_code": "JT",
+    "model": "e235_1000",
+    "pids_only": true,
+    "color": [
+        244,
+        132,
+        44
+    ],
+    "type": "普通",
+    "direction": "下り",
+    "remarks": "1525E 07:09→08:37",
+    "dest": "小田原",
+    "stops": [
+        {
+            "name": "東京",
+            "pa": [],
+            "time": 0,
+            "sta_code": "JT01",
+            "sta": [
+                "JT01_TYO"
+            ],
+            "sta_cut": 5.74
+        },
+        {
+            "name": "新橋",
+            "pa": [],
+            "time": 2,
+            "sta_code": "JT02",
+            "sta": [
+                "JT02_SMB"
+            ],
+            "sta_cut": 11.34
+        },
+        {
+            "name": "品川",
+            "pa": [],
+            "time": 5,
+            "sta_code": "JT03",
+            "sta": [
+                "JT03_SGW"
+            ],
+            "sta_cut": 17.47
+        },
+        {
+            "name": "川崎",
+            "pa": [],
+            "time": 9,
+            "sta_code": "JT04",
+            "sta": [
+                "JT04_KWS"
+            ],
+            "sta_cut": 12.21
+        },
+        {
+            "name": "横浜",
+            "pa": [],
+            "time": 8,
+            "sta_code": "JT05",
+            "sta": [
+                "JT05_YHM"
+            ],
+            "sta_cut": 8.37
+        },
+        {
+            "name": "戸塚",
+            "pa": [],
+            "time": 10,
+            "sta_code": "JT06",
+            "sta": [
+                "JT06_TTK"
+            ],
+            "sta_cut": 11.23
+        },
+        {
+            "name": "大船",
+            "pa": [],
+            "time": 6,
+            "sta_code": "JT07",
+            "sta": [
+                "JT07_OFN"
+            ],
+            "sta_cut": 11.2
+        },
+        {
+            "name": "藤沢",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JT08",
+            "sta": [
+                "JT08"
+            ],
+            "sta_cut": 6.89
+        },
+        {
+            "name": "辻堂",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JT09",
+            "sta": [
+                "JT09"
+            ],
+            "sta_cut": 14.28
+        },
+        {
+            "name": "茅ヶ崎",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JT10",
+            "sta": [
+                "JT10"
+            ],
+            "sta_cut": 15.5
+        },
+        {
+            "name": "平塚",
+            "pa": [],
+            "time": 5,
+            "sta_code": "JT11",
+            "sta": [
+                "JT11"
+            ],
+            "sta_cut": 17.87
+        },
+        {
+            "name": "大磯",
+            "pa": [],
+            "time": 4,
+            "sta_code": "JT12",
+            "sta": [
+                "JT12"
+            ],
+            "sta_cut": 11.3
+        },
+        {
+            "name": "二宮",
+            "pa": [],
+            "time": 5,
+            "sta_code": "JT13",
+            "sta": [
+                "JT13"
+            ],
+            "sta_cut": 14.59
+        },
+        {
+            "name": "国府津",
+            "pa": [],
+            "time": 6,
+            "sta_code": "JT14",
+            "sta": [
+                "JT14"
+            ],
+            "sta_cut": 17.78
+        },
+        {
+            "name": "鴨宮",
+            "pa": [],
+            "time": 5,
+            "sta_code": "JT15",
+            "sta": [
+                "JT15"
+            ],
+            "sta_cut": 11.28
+        },
+        {
+            "name": "小田原",
+            "pa": [],
+            "time": 3,
+            "sta_code": "JT16"
+        }
+    ]
+}

@@ -606,5 +606,203 @@
             "karasuyama",
             "ueno_tokyo.tohoku"
         ]
+    },
+    "南千住": {
+        "transfers": [
+            "joban_rapid",
+            "hibiya",
+            "tsukuba_express"
+        ]
+    },
+    "北千住": {
+        "transfers": [
+            "joban_rapid",
+            "joban_local",
+            "hibiya",
+            "chiyoda",
+            "tobu_isesaki",
+            "tsukuba_express"
+        ]
+    },
+    "松戸": {
+        "transfers": [
+            "joban_rapid",
+            "joban_local",
+            "shin_keisei"
+        ]
+    },
+    "柏": {
+        "transfers": [
+            "joban_rapid",
+            "joban_local",
+            "tobu_noda"
+        ]
+    },
+    "我孫子": {
+        "transfers": [
+            "joban_rapid",
+            "joban_local",
+            "narita_line"
+        ]
+    },
+    "取手": {
+        "transfers": [
+            "joban_rapid",
+            "joban_local",
+            "kanto_joso"
+        ]
+    },
+    "龍ケ崎市": {
+        "transfers": [
+            "joban_rapid",
+            "kanto_ryugasaki"
+        ]
+    },
+    "友部": {
+        "transfers": [
+            "joban_rapid",
+            "mito_line"
+        ]
+    },
+    "水戸": {
+        "transfers": [
+            "joban_rapid",
+            "suigun_line",
+            "kashima_rinkai"
+        ]
+    },
+    "勝田": {
+        "transfers": [
+            "joban_rapid",
+            "hitachinaka_minato"
+        ]
+    },
+    "八丁堀": {
+        "transfers": [
+            "keiyo",
+            "hibiya"
+        ]
+    },
+    "新木場": {
+        "transfers": [
+            "keiyo",
+            "yurakucho",
+            "rinkai"
+        ]
+    },
+    "西船橋": {
+        "transfers": [
+            "musashino",
+            "keiyo",
+            "sobu_local",
+            "tozai",
+            "toyo_rapid"
+        ]
+    },
+    "東松戸": {
+        "transfers": [
+            "musashino",
+            "hokuso",
+            "keisei_narita_sky"
+        ]
+    },
+    "新八柱": {
+        "transfers": [
+            "musashino",
+            "shin_keisei"
+        ]
+    },
+    "新松戸": {
+        "transfers": [
+            "musashino",
+            "joban_local",
+            "ryutetsu"
+        ]
+    },
+    "南流山": {
+        "transfers": [
+            "musashino",
+            "tsukuba_express"
+        ]
+    },
+    "南越谷": {
+        "transfers": [
+            "musashino",
+            "tobu_isesaki"
+        ]
+    },
+    "東川口": {
+        "transfers": [
+            "musashino",
+            "saitama_rapid"
+        ]
+    },
+    "南浦和": {
+        "transfers": [
+            "musashino",
+            "keihin_tohoku"
+        ]
+    },
+    "武蔵浦和": {
+        "transfers": [
+            "musashino",
+            "saikyo_kawagoe.saikyo"
+        ]
+    },
+    "北朝霞": {
+        "transfers": [
+            "musashino",
+            "tobu_tojo"
+        ]
+    },
+    "新秋津": {
+        "transfers": [
+            "musashino",
+            "seibu_ikebukuro"
+        ]
+    },
+    "府中本町": {
+        "transfers": [
+            "musashino",
+            "nambu"
+        ]
+    },
+    "仙台": {
+        "transfers": [
+            "tohoku_shinkansen.north_of_omiya",
+            "tohoku_main",
+            "senzan",
+            "senseki",
+            "sendai_airport",
+            "sendai_namboku",
+            "sendai_tozai"
+        ]
+    },
+    "北仙台": {
+        "transfers": [
+            "senzan",
+            "sendai_namboku"
+        ]
+    },
+    "羽前千歳": {
+        "transfers": [
+            "senzan",
+            "ou_main"
+        ]
+    },
+    "北山形": {
+        "transfers": [
+            "senzan",
+            "ou_main",
+            "aterazawa"
+        ]
+    },
+    "山形": {
+        "transfers": [
+            "yamagata_shinkansen",
+            "ou_main",
+            "senzan",
+            "aterazawa"
+        ]
     }
 }

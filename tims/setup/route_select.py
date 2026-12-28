@@ -221,6 +221,14 @@ def load_routes():
         # Passing stations omit pa/sta/time (docs/DATA_FORMAT.md § Skipping Stations); a stop counts as a
         # halt if it has a time field, a non-empty pa, or an sta. The start grid uses these (no passers).
         stop_idxs = [i for i, s in enumerate(stops_raw) if ("time" in s) or s.get("pa") or s.get("sta")]
+        pids_only = bool(d.get("pids_only", False))
+        has_sta = any(bool(s.get("sta")) for s in stops_raw)
+        raw_remarks = d.get("remarks") or ""
+        if pids_only and "NO AUDIO" not in raw_remarks and "NO PA" not in raw_remarks:
+            tag = "[NO PA·STA]" if has_sta else "[NO AUDIO]"
+            remarks_disp = f"{tag} {raw_remarks}" if raw_remarks else tag
+        else:
+            remarks_disp = raw_remarks
         routes.append(
             {
                 "path": root,  # route folder → PASimulator work_dir (launch bridge)
@@ -228,7 +236,8 @@ def load_routes():
                 "diagram": diagram,
                 "type": d.get("type", ""),
                 "model": resolve_model_key(d.get("model")),  # default train model for this route (route.json optional)
-                "remarks": d.get("remarks") or "",  # 備考 cell text, verbatim from route.json
+                "pids_only": pids_only,
+                "remarks": remarks_disp,  # 備考 cell text, verbatim from route.json (prefixed [NO AUDIO] when pids_only)
                 "dest": d.get("dest", "").replace("\n", ""),
                 "start": stops[0] if stops else "",
                 # Where the train TERMINATES, which is not always the last stop listed: 759K ends at

@@ -569,6 +569,25 @@ def draw_station_code_badge(
     letters = m.group(1).upper()
     number = m.group(2)  # may be empty (line-marker mode)
 
+    # Per-prefix JR East line colors for through-service badges (e.g. JT03–JT01
+    # on a Joban JJ route render in Tōkaidō orange rather than Joban green).
+    # Single-line routes already pass the same calibrated RGB, so only foreign
+    # prefixes change color.
+    _STATION_CODE_COLORS = {
+        "JC": (233, 91, 31),
+        "JJ": (0, 178, 97),
+        "JK": (29, 174, 209),
+        "JE": (201, 36, 47),
+        "JM": (241, 90, 34),
+        "JN": (255, 212, 0),
+        "JA": (46, 139, 87),
+        "JO": (22, 64, 152),
+        "JU": (244, 132, 44),
+        "JT": (244, 132, 44),
+        "JY": (116, 193, 30),
+    }
+    ring_rgb = _STATION_CODE_COLORS.get(letters, color)
+
     font_prefix = _badge_font(prefix_size)
     font_num = _badge_font(num_size)
 
@@ -589,7 +608,7 @@ def draw_station_code_badge(
     pygame.draw.rect(screen, (0, 0, 0), pygame.Rect(x, outer_y, w, outer_h), 0, outer_radius)
     pygame.draw.rect(
         screen,
-        color,
+        ring_rgb,
         pygame.Rect(x + ring_black, y + ring_black, w - 2 * ring_black, h - 2 * ring_black),
         0,
         color_radius,

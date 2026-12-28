@@ -671,7 +671,7 @@ def click_stream(pos) -> bool:
 # NOTE: the live-status branch below (status != None) is exercised by the live in-drive app
 # (app.py::_render_panel feeds the auto_input.driver status dict). The tims.setup callers pass
 # status=None → only the placeholder branch runs there. Don't flag either branch as dead.
-def _band_vals(status, sim_state, stops):
+def _band_vals(status, sim_state, stops, *, pids_only=False, has_sta=False):
     """Map a live OCR `status` dict (auto_input.driver shape) onto the band's display fields. `status`
     None → standalone placeholders (home-menu preview). Encodes the OCR-panel migration decisions:
     badge grouped with the state (left column), NO confidence colour, events → the yellow strips."""
@@ -688,12 +688,14 @@ def _band_vals(status, sim_state, stops):
         # there put a dead link on the drive band (`app.py` never calls `click_stream`), fought
         # `app.py::_update_hover_cursor` for the cursor, and dropped the QR popup over the LCD.
         # The dim '--' placeholders below are right for BOTH cases, which is why the branch stays shared.
+        left_rows = [([(NOTIF_TEXT, NOTIF_COLOR, NOTIF_NATIVE, "name")], None)]
+        if pids_only:
+            tag = "NO PA (STA ONLY)" if has_sta else "NO AUDIO (PIDS ONLY)"
+            left_rows.append(([(tag, FAULT_SELF_INK, STATE_NATIVE, "chrome")], None))
+        left_rows += _stream_rows() if status is None else []
         return {
             # Rows 1–2 are free before OCR runs, which is exactly where the mirror address goes.
-            "left": [
-                ([(NOTIF_TEXT, NOTIF_COLOR, NOTIF_NATIVE, "name")], None),
-            ]
-            + (_stream_rows() if status is None else []),
+            "left": left_rows,
             "limit": ("--", LIMIT_UNIT),
             "speed": ("--", SPEED_UNIT),
             "dist": ("--", DIST_UNIT),
@@ -772,12 +774,15 @@ def _band_vals(status, sim_state, stops):
     else:
         tail, tail_ink = badge_disp, None
     badge_tail = f" · {tail}" if tail else ""
+    seg_chunks = [(seg, STATE_INK, STATE_NATIVE, "name")]
+    if pids_only:
+        seg_chunks.append(("  NO PA·STA" if has_sta else "  NO AUDIO", FAULT_SELF_INK, STATE_NATIVE, "chrome"))
     return {
         # row0 green notif, yielding to the mirror address on a timer (see the
-        # STREAM block); row1 segment; row2 state · played · BADGE, folded on.
+        # STREAM block); row1 segment (+ NO AUDIO tag on pids_only routes); row2 state · played · BADGE.
         "left": [
             _row0_drive(),
-            ([(seg, STATE_INK, STATE_NATIVE, "name")], None),
+            (seg_chunks, None),
             # TWO chunks when the badge marks, so the tail carries its own ink. With one
             # string a refused badge draws in the dim secondary colour — quieter than a
             # gated number, which inverts the severity of the only read that stops a fire.
@@ -807,7 +812,7 @@ def _band_vals(status, sim_state, stops):
     }
 
 
-def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, force_flash_on=False, home_inert=False, zoom=1):
+def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, force_flash_on=False, home_inert=False, zoom=1, pids_only=False, has_sta=False):
     """Persistent TIMS status band across the top. Drives off a live OCR `status` dict (auto_input
     shape: badge / inferred_state / segment_start_stop / speed / speed_limit / distance /
     stopping_offset_cm / last_fire / reentry_pending / paused, + `sim_state.curr_stop/cnt_pa` + `stops`
@@ -827,7 +832,7 @@ def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, f
     global _view_zoom
     _view_zoom = max(1, int(zoom))
     width = surf.get_width()
-    vals = _band_vals(status, sim_state, stops)
+    vals = _band_vals(status, sim_state, stops, pids_only=pids_only, has_sta=has_sta)
     save_msg = _save_message(save_notice)  # Save-button confirmation → top strip, priority over ambient msgs
     if save_msg:
         vals["msgs"] = [save_msg] + vals["msgs"]

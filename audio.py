@@ -152,7 +152,7 @@ class AudioPlayer:
                 return
 
             track_name = pa_tracks[pa_index]
-            if not track_name:
+            if not track_name or track_name.startswith("_silent"):
                 return
 
             track_path = os.path.join(self.pa_dir, track_name + ".mp3")
@@ -172,7 +172,7 @@ class AudioPlayer:
                 return
 
             track_name = tracks[idx]
-            if not track_name:
+            if not track_name or track_name.startswith("_silent"):
                 return
 
             track_path = os.path.join(self.pa_dir, track_name + ".mp3")

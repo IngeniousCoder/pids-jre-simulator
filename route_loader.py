@@ -87,11 +87,31 @@ def finalize_route(route_data: dict, station_db: dict, work_dir=None) -> dict:
     cannot supply a directory gets the same shape as a line that has no sheet.
     """
     route_data["system"] = _load_system_sheet(work_dir, route_data) if work_dir else None
+    _fill_pids_only_slots(route_data)
     _fill_dest_closure(route_data)
     _merge_station_translations(route_data, station_db)
     _resolve_dest_furigana(route_data, station_db)
     _resolve_frames(route_data)
     return route_data
+
+
+def _fill_pids_only_slots(route_data: dict) -> None:
+    """Populate silent 2-stage PA slots on stopping stations for ``pids_only`` routes.
+
+    PIDS-only routes carry ``"pids_only": true`` and ``"pa": []`` on disk (no MP3s).
+    Stopping stations are identified by ``"time" in stop`` (passing stations omit
+    ``time``). Injecting two silent sentinel slots into memory lets the existing
+    state machine, all LCD renderers, and AutoDriver step through
+    APPROACHING_EARLY -> APPROACHING_FINAL -> STOPPING identically to voiced routes
+    while ``_SilentAudio`` suppresses all playback.
+    """
+    if not route_data.get("pids_only"):
+        return
+    for i, stop in enumerate(route_data.get("stops", [])):
+        if i == 0:
+            continue
+        if stop.get("time") is not None and not stop.get("pa"):
+            stop["pa"] = ["_silent_dep", "_silent_arr"]
 
 
 def is_loop(stops: list) -> bool:
