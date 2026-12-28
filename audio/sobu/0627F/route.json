@@ -1,0 +1,219 @@
+{
+    "route": "総武快速線",
+    "line_code": "JO",
+    "transfer_view": "JO_east",
+    "color": [
+        22,
+        64,
+        152
+    ],
+    "contrast_color": [
+        116,
+        18,
+        34
+    ],
+    "type_color": [
+        22,
+        64,
+        152
+    ],
+    "type": "快速",
+    "direction": "下り",
+    "remarks": "0627F 07:34→08:15",
+    "dest": "千葉",
+    "pre_stops": [
+        {
+            "name": "久里浜",
+            "sta_code": "JO01"
+        },
+        {
+            "name": "衣笠",
+            "sta_code": "JO02"
+        },
+        {
+            "name": "横須賀",
+            "sta_code": "JO03"
+        },
+        {
+            "name": "田浦",
+            "sta_code": "JO04"
+        },
+        {
+            "name": "東逗子",
+            "sta_code": "JO05"
+        },
+        {
+            "name": "逗子",
+            "sta_code": "JO06"
+        },
+        {
+            "name": "鎌倉",
+            "sta_code": "JO07"
+        },
+        {
+            "name": "北鎌倉",
+            "sta_code": "JO08"
+        },
+        {
+            "name": "大船",
+            "sta_code": "JO09"
+        },
+        {
+            "name": "戸塚",
+            "sta_code": "JO10"
+        },
+        {
+            "name": "東戸塚",
+            "sta_code": "JO11"
+        },
+        {
+            "name": "保土ヶ谷",
+            "sta_code": "JO12"
+        },
+        {
+            "name": "横浜",
+            "sta_code": "JO13"
+        },
+        {
+            "name": "新川崎",
+            "sta_code": "JO14"
+        },
+        {
+            "name": "武蔵小杉",
+            "sta_code": "JO15"
+        },
+        {
+            "name": "西大井",
+            "sta_code": "JO16"
+        },
+        {
+            "name": "品川",
+            "sta_code": "JO17"
+        },
+        {
+            "name": "新橋",
+            "sta_code": "JO18"
+        }
+    ],
+    "stops": [
+        {
+            "name": "東京",
+            "pa": [],
+            "sta": [
+                "tokyo_4_jr-sh5-1"
+            ],
+            "sta_code": "JO19",
+            "sta_cut": 14.75,
+            "time": 0
+        },
+        {
+            "name": "新日本橋",
+            "pa": [
+                "tokyo-dep-down-0627F"
+            ],
+            "sta": [
+                "shin-nihombashi_2_hassha-beru"
+            ],
+            "sta_code": "JO20",
+            "sta_cut": 11.37,
+            "time": 2
+        },
+        {
+            "name": "馬喰町",
+            "pa": [
+                "shin-nihombashi-dep-down-0627F"
+            ],
+            "sta": [
+                "bakurocho_2_hassha-beru"
+            ],
+            "sta_code": "JO21",
+            "sta_cut": 5.41,
+            "time": 2
+        },
+        {
+            "name": "錦糸町",
+            "pa": [
+                "bakurocho-dep-down-0627F"
+            ],
+            "sta": [
+                "kinshicho_4_gota-del-vient"
+            ],
+            "sta_code": "JO22",
+            "sta_cut": 17.11,
+            "time": 4
+        },
+        {
+            "name": "新小岩",
+            "pa": [
+                "kinshicho-dep-down-0627F",
+                "shin-koiwa-arr-down-0627F"
+            ],
+            "sta": [
+                "shin-koiwa_4_gota-del-vient"
+            ],
+            "sta_code": "JO23",
+            "sta_cut": 16.6,
+            "time": 4
+        },
+        {
+            "name": "市川",
+            "pa": [
+                "shin-koiwa-dep-down-0627F",
+                "ichikawa-arr-down-0627F"
+            ],
+            "sta": [
+                "ichikawa_4_rakuraku-tetsudo-ryoko"
+            ],
+            "sta_code": "JO24",
+            "sta_cut": 17.3,
+            "time": 5
+        },
+        {
+            "name": "船橋",
+            "pa": [
+                "ichikawa-dep-down-0627F",
+                "funabashi-arr-down-0627F"
+            ],
+            "sta": [
+                "funabashi_4_horidei"
+            ],
+            "sta_code": "JO25",
+            "sta_cut": 18.51,
+            "time": 6
+        },
+        {
+            "name": "津田沼",
+            "pa": [
+                "funabashi-dep-down-0627F",
+                "tsudanuma-arr-down-0627F"
+            ],
+            "sta": [
+                "tsudanuma_1_horidei"
+            ],
+            "sta_code": "JO26",
+            "sta_cut": 18.26,
+            "time": 4
+        },
+        {
+            "name": "稲毛",
+            "pa": [
+                "tsudanuma-dep-down-0627F",
+                "inage-arr-down-0627F"
+            ],
+            "sta": [
+                "inage_4_horidei"
+            ],
+            "sta_code": "JO27",
+            "sta_cut": 9.25,
+            "time": 6
+        },
+        {
+            "name": "千葉",
+            "pa": [
+                "chiba-arr-down-0627F"
+            ],
+            "sta_code": "JO28",
+            "time": 4
+        }
+    ]
+}

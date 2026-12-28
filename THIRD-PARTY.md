@@ -74,6 +74,12 @@ audio qualify, both mapped file-by-file in `audio/README.md`:
   rather than captured: five pieces, three from `stu9Duc6X8I` and two from the pool's own
   `shinjuku-arr-916H` — whose own source is among the 53 that predate this step and is
   therefore uncredited. Documented at that section.
+- **Sōbu Line Rapid `0627F`** (all 14 `*-0627F.mp3` PA files in `audio/sobu/pa/`) —
+  cut from [【車内放送・235ROM】JR総武快速線 快速 千葉行｜東京→千葉](https://www.youtube.com/watch?v=J96-K_uxa5s).
+- **Chūō Line `JRE-IKST-016` departure melodies** (`audio/chuo/sta/`, 17 upbound main-track
+  `JRE-IKST-016-01` loops + 4 upbound secondary-track `JRE-IKST-016-04` loops, spliced onto
+  each station's original closing-door announcement) — extracted from
+  [JR Chuo Line Rapid New Station Departure Melody Standardized [JRE-IKST-016]](https://www.youtube.com/watch?v=z_hWdjpEKlA).
 
 The Utsunomiya recordings come from:
 

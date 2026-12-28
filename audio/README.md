@@ -70,6 +70,7 @@ Recorded at collection time for `602H` only; the original 53 files predate that 
 |---|---|---|---|
 | `stu9Duc6X8I` | East Railway Redwing | 2025-02-18 | `tachikawa-dep-tsukin-tokkai`, `kokubunji-arr-602H`, `kokubunji-dep-tsukin-tokkai`, `shinjuku-dep-tsukin-tokkai`, and 3 of the 5 pieces of `shinjuku-arr-602H` — from `[564.6, 869.9]` of a 1034 s run |
 | `RWodxjrHQnc` | East Railway Redwing | 2025-03-17 | `yotsuya-arr-602H`, `yotsuya-dep-602H`, `ochanomizu-arr-602H`, `kanda-arr-602H` — from `[611.8, 757.8]` of a 849 s run |
+| [`z_hWdjpEKlA`](https://www.youtube.com/watch?v=z_hWdjpEKlA) | — | — | `JRE-IKST-016-01` (17 upbound main-track STA loops) and `JRE-IKST-016-04` (`JC19_016-04`, `JC18_016-04`, `JC15_016-04`, `JC14_016-04` for `1654T`), spliced onto existing closing-door announcements |
 
 **`stu9Duc6X8I` is 602H itself**, titled as such: the 6:35 departure from 青梅, the 青梅線 leg (東青梅 JC-61 → 西立川 JC-51), 立川 at ~496 s, then the Chūō leg. Only the Chūō leg is cut, since the game's route starts at 立川. It also holds material nothing uses yet — the 立川 platform announcement 「立川3番線に着きます…国立・西国分寺ご利用のお客様、お降りましたホーム向かいが4番線」 and the door-mode notice 「立川から終点の東京まではドアは自動で開きます」, either of which would serve as a `pa_at_station` on the origin stop.
 
@@ -121,7 +122,8 @@ Recorded at collection time for `602H` only; the original 53 files predate that 
 ### JO — Sōbu Rapid / Yokosuka (総武線快速・横須賀線)
 
 - **Name:** 総武線快速 / Sōbu Rapid Line (shares a physical line with the Yokosuka Line; `lines.json` slug `yokosuka_sobu`, variants `sobu` + `yokosuka`)
-- **Diagrams:** `1217F`
+- **Diagrams:** `0627F` (快速, 東京 → 千葉), `1217F` (快速, 東京 → 成田空港)
+- **JO `0627F` PA source:** all 14 `*-0627F.mp3` clips cut from [【車内放送・235ROM】JR総武快速線 快速 千葉行｜東京→千葉](https://www.youtube.com/watch?v=J96-K_uxa5s).
 - **IRL:** physical through-service 久里浜 → 東京 (Yokosuka portion) → 成田空港 (Sōbu Rapid + Narita Line continuation). LCD shows combined journey with pre-Tokyo Yokosuka portion dim/passed.
 - **Sim quirks:**
   - Pre-route Yokosuka stations (横須賀 → 新橋) modeled via `pre_stops` in `route.json`; simulator's active route begins at 東京. See [DATA_FORMAT § pre_stops Array](../docs/DATA_FORMAT.md).

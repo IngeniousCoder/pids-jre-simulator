@@ -23,18 +23,54 @@
     ],
     "dest": "東京",
     "pre_stops": [
-        {"name": "青梅", "sta_code": "JC62"},
-        {"name": "東青梅", "sta_code": "JC61"},
-        {"name": "河辺", "sta_code": "JC60"},
-        {"name": "小作", "sta_code": "JC59"},
-        {"name": "羽村", "sta_code": "JC58"},
-        {"name": "福生", "sta_code": "JC57"},
-        {"name": "牛浜", "sta_code": "JC56"},
-        {"name": "拝島", "sta_code": "JC55"},
-        {"name": "昭島", "sta_code": "JC54"},
-        {"name": "中神", "sta_code": "JC53"},
-        {"name": "東中神", "sta_code": "JC52"},
-        {"name": "西立川", "sta_code": "JC51"}
+        {
+            "name": "青梅",
+            "sta_code": "JC62"
+        },
+        {
+            "name": "東青梅",
+            "sta_code": "JC61"
+        },
+        {
+            "name": "河辺",
+            "sta_code": "JC60"
+        },
+        {
+            "name": "小作",
+            "sta_code": "JC59"
+        },
+        {
+            "name": "羽村",
+            "sta_code": "JC58"
+        },
+        {
+            "name": "福生",
+            "sta_code": "JC57"
+        },
+        {
+            "name": "牛浜",
+            "sta_code": "JC56"
+        },
+        {
+            "name": "拝島",
+            "sta_code": "JC55"
+        },
+        {
+            "name": "昭島",
+            "sta_code": "JC54"
+        },
+        {
+            "name": "中神",
+            "sta_code": "JC53"
+        },
+        {
+            "name": "東中神",
+            "sta_code": "JC52"
+        },
+        {
+            "name": "西立川",
+            "sta_code": "JC51"
+        }
     ],
     "stops": [
         {
@@ -44,7 +80,7 @@
                 "JC19"
             ],
             "sta_code": "JC19",
-            "sta_cut": 21.0,
+            "sta_cut": 10.65,
             "time": 0
         },
         {
@@ -140,7 +176,7 @@
                 "JC05_SJK"
             ],
             "sta_code": "JC05",
-            "sta_cut": 20.1,
+            "sta_cut": 10.65,
             "time": 27
         },
         {
@@ -168,7 +204,7 @@
                 "JC04"
             ],
             "sta_code": "JC04",
-            "sta_cut": 11.6,
+            "sta_cut": 10.65,
             "time": 4
         },
         {
@@ -196,7 +232,7 @@
                 "JC03"
             ],
             "sta_code": "JC03",
-            "sta_cut": 10,
+            "sta_cut": 10.65,
             "time": 5
         },
         {
@@ -208,7 +244,7 @@
                 "JC02"
             ],
             "sta_code": "JC02",
-            "sta_cut": 10.1,
+            "sta_cut": 10.65,
             "time": 3
         },
         {

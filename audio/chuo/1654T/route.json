@@ -23,14 +23,38 @@
     ],
     "dest": "東京",
     "pre_stops": [
-        {"name": "大月", "sta_code": "JC32"},
-        {"name": "猿橋", "sta_code": "JC31"},
-        {"name": "鳥沢", "sta_code": "JC30"},
-        {"name": "梁川", "sta_code": "JC29"},
-        {"name": "四方津", "sta_code": "JC28"},
-        {"name": "上野原", "sta_code": "JC27"},
-        {"name": "藤野", "sta_code": "JC26"},
-        {"name": "相模湖", "sta_code": "JC25"}
+        {
+            "name": "大月",
+            "sta_code": "JC32"
+        },
+        {
+            "name": "猿橋",
+            "sta_code": "JC31"
+        },
+        {
+            "name": "鳥沢",
+            "sta_code": "JC30"
+        },
+        {
+            "name": "梁川",
+            "sta_code": "JC29"
+        },
+        {
+            "name": "四方津",
+            "sta_code": "JC28"
+        },
+        {
+            "name": "上野原",
+            "sta_code": "JC27"
+        },
+        {
+            "name": "藤野",
+            "sta_code": "JC26"
+        },
+        {
+            "name": "相模湖",
+            "sta_code": "JC25"
+        }
     ],
     "stops": [
         {
@@ -40,7 +64,7 @@
                 "JC24"
             ],
             "sta_code": "JC24",
-            "sta_cut": 8.3,
+            "sta_cut": 10.65,
             "time": 0
         },
         {
@@ -53,7 +77,7 @@
                 "JC23"
             ],
             "sta_code": "JC23",
-            "sta_cut": 10.6,
+            "sta_cut": 10.65,
             "time": 3
         },
         {
@@ -92,7 +116,7 @@
                 "JC20"
             ],
             "sta_code": "JC20",
-            "sta_cut": 8.7,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -102,10 +126,10 @@
                 "tachikawa-arr-1654T"
             ],
             "sta": [
-                "JC19"
+                "JC19_016-04"
             ],
             "sta_code": "JC19",
-            "sta_cut": 21.0,
+            "sta_cut": 11.0,
             "time": 4
         },
         {
@@ -115,10 +139,10 @@
                 "kunitachi-arr"
             ],
             "sta": [
-                "JC18"
+                "JC18_016-04"
             ],
             "sta_code": "JC18",
-            "sta_cut": 9.6,
+            "sta_cut": 11.0,
             "time": 3
         },
         {
@@ -151,10 +175,10 @@
                 "musashi-koganei-arr"
             ],
             "sta": [
-                "JC15"
+                "JC15_016-04"
             ],
             "sta_code": "JC15",
-            "sta_cut": 6,
+            "sta_cut": 11.0,
             "time": 2
         },
         {
@@ -163,10 +187,10 @@
                 "higashi-koganei-arr"
             ],
             "sta": [
-                "JC14"
+                "JC14_016-04"
             ],
             "sta_code": "JC14",
-            "sta_cut": 9.4,
+            "sta_cut": 11.0,
             "time": 3
         },
         {
@@ -178,7 +202,7 @@
                 "JC13"
             ],
             "sta_code": "JC13",
-            "sta_cut": 5.9,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -202,7 +226,7 @@
                 "JC11"
             ],
             "sta_code": "JC11",
-            "sta_cut": 9.3,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -214,7 +238,7 @@
                 "JC10"
             ],
             "sta_code": "JC10",
-            "sta_cut": 11.8,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -226,7 +250,7 @@
                 "JC09"
             ],
             "sta_code": "JC09",
-            "sta_cut": 9.6,
+            "sta_cut": 10.65,
             "time": 3
         },
         {
@@ -250,7 +274,7 @@
                 "JC07"
             ],
             "sta_code": "JC07",
-            "sta_cut": 11.6,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -262,7 +286,7 @@
                 "JC06"
             ],
             "sta_code": "JC06",
-            "sta_cut": 8.7,
+            "sta_cut": 10.65,
             "time": 2
         },
         {
@@ -285,7 +309,7 @@
                 "JC05_SJK"
             ],
             "sta_code": "JC05",
-            "sta_cut": 20.1,
+            "sta_cut": 10.65,
             "time": 4
         },
         {
@@ -313,7 +337,7 @@
                 "JC04"
             ],
             "sta_code": "JC04",
-            "sta_cut": 11.6,
+            "sta_cut": 10.65,
             "time": 4
         },
         {
@@ -341,7 +365,7 @@
                 "JC03"
             ],
             "sta_code": "JC03",
-            "sta_cut": 10,
+            "sta_cut": 10.65,
             "time": 5
         },
         {
@@ -353,7 +377,7 @@
                 "JC02"
             ],
             "sta_code": "JC02",
-            "sta_cut": 10.1,
+            "sta_cut": 10.65,
             "time": 3
         },
         {

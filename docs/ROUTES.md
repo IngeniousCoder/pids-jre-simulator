@@ -21,6 +21,7 @@
 | <img src="../data/line_icons/JU.png" width="20"> | 高崎線 | 3922E | 快速アーバン | 高崎 |
 | <img src="../data/line_icons/JU.png" width="20"> | 宇都宮線 | 1545E | 普通 | 熱海 |
 | <img src="../data/line_icons/JU.png" width="20"> | 宇都宮線 | 3520M | 快速ラビット | 上野 |
+| <img src="../data/line_icons/JO.png" width="20"> | 総武快速線 | 0627F | 快速 | 千葉 |
 | <img src="../data/line_icons/JO.png" width="20"> | 総武快速線 | 1217F | 快速 | 成田空港 |
 | <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 1135M | 普通 | 土浦 |
 | <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 1157M | 普通 | 土浦 |
