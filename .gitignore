@@ -71,6 +71,7 @@ _sta_verify_*.json
 /version_info.txt
 /release_notes.md
 *.spec
+/compile_assets/
 
 # Baked font atlas — pre-rendered output of the LCD faces, so a shipped build needs
 # no font software. A BUILD ARTIFACT, not an asset: /build re-bakes it every run
