@@ -743,6 +743,8 @@ def read_countdown(cell: np.ndarray, templates: Templates, seg: SegConfig | None
 
     min_score = min(scores)
     raw = "".join(chars)
+    if len(raw) != 4 or not raw.isdigit():
+        return None, "", 0.0
     mm, ss = int(raw[:2]), int(raw[2:])
     if ss >= 60 or min_score < COUNTDOWN_MIN_SCORE:
         return None, f"{raw[:2]}:{raw[2:]}", min_score

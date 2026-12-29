@@ -5,8 +5,11 @@ A Japanese Train PA (Public Address) Simulator with pygame-based
 visual display and audio playback with loudness normalization.
 """
 
+import faulthandler
 import os
 import sys
+import traceback
+from datetime import datetime
 
 # CONTRACT: console encoding is declared HERE, at the process entry, before anything prints.
 # A Windows console defaults to cp1252, which has no mapping for the arrows, ellipses and
@@ -72,17 +75,45 @@ def _run_drive(config):
         action = sim.run() or "quit"
     except Exception as e:
         print(f"Error running simulator: {e}")
-        import traceback
-
         traceback.print_exc()
+        _write_crash_log("PASimulator._run_drive", e)
     finally:
         if driver is not None:
             driver.stop()
     return action
 
 
+_fault_log_file = None
+
+
+def _crash_log_path():
+    from app_paths import project_root
+
+    return project_root() / "crash.log"
+
+
+def _enable_faulthandler():
+    """Enable Python faulthandler so native C crashes (SDL2/mixer/dxcam) leave a trace in crash.log."""
+    global _fault_log_file
+    try:
+        _fault_log_file = open(_crash_log_path(), "a", encoding="utf-8")
+        faulthandler.enable(file=_fault_log_file, all_threads=True)
+    except Exception:
+        pass
+
+
+def _write_crash_log(context: str, exc: BaseException) -> None:
+    try:
+        with open(_crash_log_path(), "a", encoding="utf-8") as f:
+            f.write(f"\n=== {datetime.now().isoformat(timespec='seconds')} [{context}] ===\n")
+            traceback.print_exception(type(exc), exc, exc.__traceback__, file=f)
+    except Exception:
+        pass
+
+
 def main():
     """Main entry point for the PA Simulator."""
+    _enable_faulthandler()
     import frame_stream
 
     # DPI awareness FIRST — before pygame creates any window, and before anything can import dxcam

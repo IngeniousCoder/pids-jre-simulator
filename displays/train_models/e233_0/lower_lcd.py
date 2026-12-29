@@ -47,6 +47,7 @@ import pygame
 
 from app_paths import project_root
 from constants import TIME_SCALE
+from displays.base import DisplayMode
 from displays.transfer_info import apply_transfer_filter, load_icon, resolve_entry
 from displays.lower_lcd import LowerDisplayBase
 from displays.utils import arrow_points, column_width, draw_1col_text, draw_1col_text_plain, draw_aapolygon
@@ -3778,6 +3779,306 @@ class JapanesePatternsOverviewDisplay:
         draw_aapolygon(self.screen, color, [(x0 - w / 2, y0), (x0 + w / 2, y0), (x1 + w / 2, y1), (x1 - w / 2, y1)])
 
 
+class EnglishFullRouteDisplay(JapaneseFullRouteDisplay):
+    """English full-route view for E233-0 — 60° rotated English names (Medium ahead, Roman dimmed) and 'min.' unit."""
+
+    _EN_BOLD_FACE = "HelveticaNeue-Bold.otf"
+    _EN_MED_FACE = "HelveticaNeue-Medium.otf"
+    _EN_ROMAN_FACE = "HelveticaNeue-Roman.otf"
+
+    def __init__(self, screen, route_data, stops):
+        super().__init__(screen, route_data, stops)
+        self._en_name_cache: dict = {}
+
+    def _draw_units(self) -> None:
+        m = _TUNEABLES_FULL_ROUTE_MARKS
+        key = ("min.", int(m["unit_size"]), float(m["unit_outline_w"]), tuple(m["unit_color"]), tuple(m["arrow_color"]))
+        got = self._unit_img if self._unit_key == key else None
+        if got is None:
+            ss = _TYPE_SUPERSAMPLE
+            font = lcd_font(self._EN_BOLD_FACE, 9 * ss)
+            core = font.render("min.", True, tuple(m["unit_color"]))
+            ink = core.get_bounding_rect()
+            img = outlined(core, m["unit_outline_w"], m["unit_outline_feather"], tuple(m["arrow_color"]))
+            pad = math.ceil(m["unit_outline_w"])
+            got = (img, pad + ink.centerx / ss, pad + ink.centery / ss)
+            self._unit_img, self._unit_key = got, key
+        img, ink_cx, ink_cy = got
+        for row in range(self._rows()):
+            cy = self._row_cy(row)
+            outer_l, _ = self._row_outer(row)
+            self.screen.blit(img, (int(round(outer_l + m["unit_dx"] - ink_cx)), int(round(cy + m["unit_dy"] - ink_cy))))
+
+    def _draw_names(self, dest_di: int) -> None:
+        n = _TUNEABLES_FULL_ROUTE_NAMES
+        ss = 4
+        font = lcd_font(self._EN_MED_FACE, 15 * ss)
+        curr = self._curr()
+        start, count = self._window()
+        for di in range(start, start + count):
+            stop = self.display_stops[di]
+            eng = (stop.get("english") or stop.get("name") or "").replace("\n", " ").strip()
+            if not eng:
+                continue
+            _, cx, bar_top = self._slot(di)
+            dim = di != curr and (di < curr or di > dest_di or self._is_passing(stop))
+            color = tuple(n["color_dim"] if dim else n["color_ahead"])
+            key = (eng, color)
+            rot = self._en_name_cache.get(key)
+            if rot is None:
+                raw = font.render(eng, True, color)
+                max_w = 106 * ss
+                if raw.get_width() > max_w:
+                    raw = pygame.transform.smoothscale(raw, (max_w, raw.get_height()))
+                rot_hi = pygame.transform.rotate(raw, 60)
+                rot = pygame.transform.smoothscale(
+                    rot_hi,
+                    (max(1, rot_hi.get_width() // ss), max(1, rot_hi.get_height() // ss)),
+                )
+                self._en_name_cache[key] = rot
+            # Anchor bottom-left of rotated text just above the station box center
+            bottom = bar_top - n["bar_gap"] + 2
+            self.screen.blit(rot, (int(round(cx - 7)), int(round(bottom - rot.get_height()))))
+
+
+class EnglishPatternsOverviewDisplay(JapanesePatternsOverviewDisplay):
+    """English stopping-patterns overview for E233-0 (e.g. Chūō Line) matching IRL."""
+
+    _EN_MED_FACE = "HelveticaNeue-Medium.otf"
+    _SPUR_EN = {
+        "千葉方面": ("for Chiba",),  # not-drawn: lookup key for English spur label
+        "青梅・武蔵五日市・高麗川方面": ("for Ōme", "Musashi-Itsukaichi", "& Komagawa"),  # not-drawn: lookup key
+    }
+    _TYPE_EN_FALLBACK = {
+        "青梅特快": "Ōme Special Rapid",  # not-drawn: lookup key for English legend
+    }
+
+    def __init__(self, screen, route_data, stops):
+        super().__init__(screen, route_data, stops)
+        from app_paths import load_json_relative
+
+        self._translations = load_json_relative("data/translations.json")
+        self._train_types = load_json_relative("data/train_types.json")
+        self._en_name_cache: dict = {}
+
+    def _eng_name(self, name: str) -> str:
+        return (self._translations.get(name, {}).get("english") or name).replace("\n", " ").strip()
+
+    def _draw_names(self) -> None:
+        t = _TUNEABLES_OVERVIEW
+        ss = 4
+        font = lcd_font(self._EN_MED_FACE, 14 * ss)
+        pilled = {j["station"] for j in self._sheet.get("junctions", ())}
+        for r, row in enumerate(self._rows):
+            bottom = t["row_cy0"][r] - t["line_h"] / 2 - t["name_lift"] + 2
+            for j, name in enumerate(row):
+                if name in pilled:
+                    continue
+                eng = self._eng_name(name)
+                dim = self._dim(name)
+                color = tuple(t["name_dim"] if dim else t["name_color"])
+                key = (eng, color)
+                rot = self._en_name_cache.get(key)
+                if rot is None:
+                    raw = font.render(eng, True, color)
+                    max_w = 96 * ss
+                    if raw.get_width() > max_w:
+                        raw = pygame.transform.smoothscale(raw, (max_w, raw.get_height()))
+                    rot_hi = pygame.transform.rotate(raw, 60)
+                    rot = pygame.transform.smoothscale(
+                        rot_hi,
+                        (max(1, rot_hi.get_width() // ss), max(1, rot_hi.get_height() // ss)),
+                    )
+                    self._en_name_cache[key] = rot
+                cx = self._slot_cx(r, j)
+                self.screen.blit(rot, (int(round(cx - 7)), int(round(bottom - rot.get_height()))))
+
+    def _draw_junctions(self) -> None:
+        t = _TUNEABLES_OVERVIEW
+        ss = 4
+        font = lcd_font(self._EN_MED_FACE, 13 * ss)
+        for junction in self._sheet.get("junctions", ()):
+            name = junction["station"]
+            eng = self._eng_name(name)
+            for r, row in enumerate(self._rows):
+                if name not in row:
+                    continue
+                cx = self._slot_cx(r, row.index(name))
+                rect = pygame.Rect(0, 0, round(t["pill_w"]), round(t["pill_h"]))
+                rect.centerx = round(cx)
+                rect.top = round(t["pill_top"])
+                pygame.draw.rect(self.screen, t["pill_color"], rect, border_radius=round(t["pill_r"]))
+                key = ("pill", eng, tuple(t["pill_ink"]))
+                rot = self._en_name_cache.get(key)
+                if rot is None:
+                    raw = font.render(eng, True, tuple(t["pill_ink"]))
+                    max_w = int((rect.height - 6) * ss)
+                    if raw.get_width() > max_w:
+                        raw = pygame.transform.smoothscale(raw, (max_w, raw.get_height()))
+                    rot_hi = pygame.transform.rotate(raw, 90)
+                    rot = pygame.transform.smoothscale(
+                        rot_hi,
+                        (max(1, rot_hi.get_width() // ss), max(1, rot_hi.get_height() // ss)),
+                    )
+                    self._en_name_cache[key] = rot
+                self.screen.blit(rot, (rect.centerx - rot.get_width() // 2, rect.centery - rot.get_height() // 2))
+
+    def _draw_type_cells(self, text: str, box_cy: int, ink) -> None:
+        t = _TUNEABLES_OVERVIEW
+        entry = self._train_types.get(text, {})
+        eng = (
+            entry.get("english")
+            or entry.get("english_short")
+            or self._TYPE_EN_FALLBACK.get(text)
+            or text
+        ).replace("\n", " ").strip()
+        words = eng.split()
+        # Wrap 3-word types like "Commuter Special Rapid" onto 2 lines like IRL Photo #1.
+        lines = [words[0], " ".join(words[1:])] if len(words) >= 3 else [eng]
+        size = 9 if len(lines) > 1 else 10
+        font = lcd_font(self._EN_MED_FACE, size)
+        max_w = int(t["leg_box_w"]) - 4
+        surfs = []
+        for ln in lines:
+            s = font.render(ln, True, tuple(ink))
+            if s.get_width() > max_w:
+                s = pygame.transform.smoothscale(s, (max_w, s.get_height()))
+            surfs.append(s)
+        gap = -1
+        total_h = sum(s.get_height() for s in surfs) + gap * (len(surfs) - 1)
+        y = round(box_cy - total_h / 2.0)
+        box_cx = round(t["leg_box_x"] + t["leg_box_w"] / 2.0)
+        for s in surfs:
+            self.screen.blit(s, (box_cx - s.get_width() // 2, y))
+            y += s.get_height() + gap
+
+    def _draw_tracked(self, font_for, size: int, text: str, x: float, cy: float, ink) -> float:
+        key = text.replace(" ", "").replace("･", "・")
+        lines = self._SPUR_EN.get(key)
+        if lines is None:
+            return super()._draw_tracked(font_for, size, text, x, cy, ink)
+        font = lcd_font(self._EN_MED_FACE, 10)
+        gap = -1
+        surfs = [font.render(ln, True, tuple(ink)) for ln in lines]
+        total_h = sum(s.get_height() for s in surfs) + gap * (len(surfs) - 1)
+        y = round(cy - total_h / 2.0)
+        max_r = x
+        for s in surfs:
+            self.screen.blit(s, (round(x), y))
+            max_r = max(max_r, x + s.get_width())
+            y += s.get_height() + gap
+        return max_r
+
+
+class EnglishSixStationDisplay(JapaneseSixStationDisplay):
+    """English 6-station zoomed view for E233-0 — rotated English names, 'min.' unit, and English transfers."""
+
+    _EN_BOLD_FACE = "HelveticaNeue-Bold.otf"
+    _EN_MED_FACE = "HelveticaNeue-Medium.otf"
+
+    def __init__(self, screen, route_data, stops):
+        super().__init__(screen, route_data, stops)
+        self._en_name_cache: dict = {}
+
+    def _draw_unit(self) -> None:
+        t = _TUNEABLES_SIX_STATION
+        m = _TUNEABLES_SIX_STATION_MARKS
+        key = ("min.", tuple(t["unit_color"]))
+        got = self._unit_img
+        if got is None or got[0] != key:
+            font = lcd_font(self._EN_BOLD_FACE, 14)
+            img = font.render("min.", True, tuple(t["unit_color"]))
+            ink = img.get_bounding_rect()
+            got = (key, img, float(ink.x), float(ink.y + ink.h))
+            self._unit_img = got
+        _, img, ink_x, ink_bot = got
+        box_bottom = float(t["bar_cy"]) + float(m["box_h"]) / 2.0
+        self.screen.blit(
+            img,
+            (int(round(self._bar_square_x() + float(t["unit_dx"]) - ink_x)), int(round(box_bottom - ink_bot))),
+        )
+
+    def _draw_names(self, dest_di: int) -> None:
+        n = _TUNEABLES_SIX_STATION_NAMES
+        ss = 4
+        font = lcd_font(self._EN_MED_FACE, 22 * ss)
+        code_font = self._code_font(int(n["code_size"]))
+        curr = self._curr()
+        cursor = self._cursor()
+        bottom = float(n["box_top"]) + float(n["box_h"])
+
+        for di in self._cells():
+            stop = self.display_stops[di]
+            eng = (stop.get("english") or stop.get("name") or "").replace("\n", " ").strip()
+            if not eng:
+                continue
+            cx = self._slot_cx(di)
+            passing = self._is_passing(stop)
+            dim = di != curr and (di < cursor or di > dest_di or passing)
+            color = tuple(n["color_dim"] if dim else n["color_ahead"])
+            key = (eng, color)
+            rot = self._en_name_cache.get(key)
+            if rot is None:
+                raw = font.render(eng, True, color)
+                max_w = 142 * ss
+                if raw.get_width() > max_w:
+                    raw = pygame.transform.smoothscale(raw, (max_w, raw.get_height()))
+                rot_hi = pygame.transform.rotate(raw, 48)
+                rot = pygame.transform.smoothscale(
+                    rot_hi,
+                    (max(1, rot_hi.get_width() // ss), max(1, rot_hi.get_height() // ss)),
+                )
+                self._en_name_cache[key] = rot
+            rx = min(int(round(cx - 12)), S_WIDTH - BORDER_W - 4 - rot.get_width())
+            ry = max(BORDER_W + 6, int(round(bottom - rot.get_height())))
+            self.screen.blit(rot, (rx, ry))
+
+            code = stop.get("sta_code") or ""
+            if code:
+                self._blit_code(code_font, code, cx, float(n["code_cy"]), color)
+
+    def _transfer_font(self, size: int):
+        key = ("en_tp", size)
+        f = self._name_fonts.get(key)
+        if f is None:
+            f = lcd_font(self._EN_MED_FACE, max(10, size))
+            self._name_fonts[key] = f
+        return f
+
+    def _transfer_rows(self, di: int, font, badge_h: int, gap: int, inter: int, col_w: float) -> list:
+        stop = self.display_stops[di]
+        sd = self._tp_stations.get(stop.get("name", ""))
+        if not sd:
+            return []
+        refs = apply_transfer_filter(
+            list(sd.get("transfers", [])),
+            self._tp_line_code,
+            self._tp_transfer_view,
+            sd,
+            self._tp_lines,
+        )
+        rows = []
+        for ref in refs:
+            e = resolve_entry(ref, self._tp_lines)
+            ics = [load_icon(b["icon"], badge_h, self._tp_icon_cache) for b in (e.get("badges") or [{"icon": "_universal"}])]
+            bw = sum(i.get_width() for i in ics) + inter * (len(ics) - 1) + gap
+            text = (e.get("name_en") or e.get("name_ja") or "").strip()
+            text = text.replace("・", ", ").replace("･", ", ")
+            wrapped = False
+            if bw + font.size(text)[0] > col_w * 1.6:
+                for sep in (", ", " / "):
+                    if sep in text:
+                        segs = text.split(sep)
+                        k = (len(segs) + 1) // 2
+                        rows.append((ics, sep.join(segs[:k]) + sep.rstrip(), bw))
+                        rows.append(([], sep.join(segs[k:]).lstrip(), bw))
+                        wrapped = True
+                        break
+            if not wrapped:
+                rows.append((ics, text, bw))
+        return rows
+
+
 class LowerDisplay(LowerDisplayBase):
     """E233-0 lower LCD manager — rotates six slots, all of them built.
 
@@ -3803,21 +4104,22 @@ class LowerDisplay(LowerDisplayBase):
         super().__init__(screen, route_data, stops, mode_cycler)
 
         full = JapaneseFullRouteDisplay(screen, route_data, stops)
+        full_en = EnglishFullRouteDisplay(screen, route_data, stops)
         six = JapaneseSixStationDisplay(screen, route_data, stops)
+        six_en = EnglishSixStationDisplay(screen, route_data, stops)
         transfer = TransferInfoDisplay(screen, route_data, stops)
 
-        # Both Japanese modes and English resolve to the same instance while
-        # v1 is kanji-only (WIP § 4) — one instance, not three, so a mode flip
-        # cannot re-trigger per-instance animation state.
         self.japanese_display = full
-        self.english_display = full
+        self.english_display = full_en
         # The 6-station view owns the EIGHT slot, as E235-0's 5-station one does
         # on that model — the slot is "the zoomed view", not a station count.
         self.japanese_eight_display = six
+        self.english_eight_display = six_en
         self.transfer_display = transfer
         self.priority_seat_display = PrioritySeatDisplay(screen, route_data, stops)
         self.manner_mode_display = MannerModeDisplay(screen, route_data, stops)
         self.overview_display = JapanesePatternsOverviewDisplay(screen, route_data, stops)
+        self.english_overview_display = EnglishPatternsOverviewDisplay(screen, route_data, stops)
         self.train_info_display = TrainInfoDisplay(screen, route_data, stops)
         self._lap = 0
         self._rare_showing = False
@@ -3829,10 +4131,13 @@ class LowerDisplay(LowerDisplayBase):
     def set_state(self, state) -> None:
         super().set_state(state)
         self.japanese_display.set_state(state)
+        self.english_display.set_state(state)
         self.japanese_eight_display.set_state(state)
+        self.english_eight_display.set_state(state)
         self.priority_seat_display.set_state(state)
         self.manner_mode_display.set_state(state)
         self.overview_display.set_state(state)
+        self.english_overview_display.set_state(state)
         self.train_info_display.set_state(state)
         # `transfer_display` is bound by the base — not repeated here.
 
@@ -3974,8 +4279,9 @@ class LowerDisplay(LowerDisplayBase):
         the base's existing machinery; nothing here schedules it.
         """
         if self._current_slot == self._SLOT_OVERVIEW:
-            return self.overview_display
+            return self.english_overview_display if mode == DisplayMode.ENGLISH else self.overview_display
         if self._current_slot == self._SLOT_TRAIN_INFO:
+            self.train_info_display.set_english(mode == DisplayMode.ENGLISH)
             return self.train_info_display
         if self._current_slot == self._SLOT_PRIORITY:
             return self.priority_seat_display
@@ -3984,8 +4290,8 @@ class LowerDisplay(LowerDisplayBase):
         if self._current_slot == self._SLOT_TRANSFER:
             return self.transfer_display
         if self._current_slot == self._SLOT_EIGHT:
-            return self.japanese_eight_display
-        return self.japanese_display
+            return self.english_eight_display if mode == DisplayMode.ENGLISH else self.japanese_eight_display
+        return self.english_display if mode == DisplayMode.ENGLISH else self.japanese_display
 
     def draw(self, current_time: float) -> None:
         """Lower background, the screen border this half owns, then the view."""

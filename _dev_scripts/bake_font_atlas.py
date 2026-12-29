@@ -255,11 +255,15 @@ def cook_from_data(sink: dict, walk: dict) -> dict:
                 # shapes to the union of the two roles it serves.
                 shapes = {s for s in (shape_of(t) for t in observed & dom) if s}
                 if not shapes:
-                    # Declared but never yet drawn — the transfer panel's CJK
-                    # fallback for `name_en` fires only where the Latin face lacks a
-                    # glyph. Bake it anyway so the first time it does fire, it is
-                    # already there.
-                    shapes = ident_shapes or {"string"}
+                    # Declared but never yet drawn — or drawn one character at a time
+                    # (e.g. `_render_cells` in train_info.py), where `observed` holds
+                    # 1-char glyphs while `dom` holds full sentences so `observed & dom`
+                    # is empty. In the 1-char case, cook per-character (`"char"`) rather
+                    # than whole-sentence rasters that `_render_cells` never asks for.
+                    if observed and all(len(t) == 1 for t in observed):
+                        shapes = {"char"}
+                    else:
+                        shapes = ident_shapes or {"string"}
                 for text in sorted(dom):
                     emit(text, shapes)
         elif shape_by_loc:

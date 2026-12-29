@@ -1747,6 +1747,182 @@ class FuriganaDisplay(JapaneseDisplay):
             self._drawing_kana = False
 
 
+class EnglishDisplay(JapaneseDisplay):
+    """English mode for E233-0 upper LCD — train type, destination, prefix, and station name.
+
+    Uses HelveticaNeue-Bold / HelveticaNeue-Medium (live shipped fonts, not in
+    ATLAS_FACES) while inheriting the plate, station-code badge, and clock
+    directly from JapaneseDisplay so geometry never drifts across modes.
+    """
+
+    _EN_BOLD_FACE = "HelveticaNeue-Bold.otf"
+    _EN_MED_FACE = "HelveticaNeue-Medium.otf"
+    _PREFIX_EN = {
+        "次は": ("Next",),
+        "まもなく": ("Soon",),
+        "ただいま": ("Now", "Stopping at"),
+        "次は終点": ("Next", "Last stop"),
+        "まもなく 終点": ("Soon", "Last stop"),  # not-drawn: lookup key for English prefix mapping
+    }
+
+    def __init__(self, screen, route_data, stops):
+        super().__init__(screen, route_data, stops)
+        self._translations = load_json_relative("data/translations.json")
+        self._train_types = load_json_relative("data/train_types.json")
+        self._en_fonts: dict = {}
+        self._en_type_cache: dict = {}
+        self._has_badge = False
+
+    def draw_badge(self, sta_code: str, color, code_3: str = "") -> None:
+        self._has_badge = bool(sta_code)
+        super().draw_badge(sta_code, color, code_3)
+
+    def _en_font(self, face: str, size: int, *, italic: bool = False):
+        key = (face, size, italic)
+        f = self._en_fonts.get(key)
+        if f is None:
+            f = lcd_font(face, size, italic=italic)
+            self._en_fonts[key] = f
+        return f
+
+    @staticmethod
+    def _fit_surface(surf: pygame.Surface, max_w: int, min_scale: float = 0.55) -> pygame.Surface:
+        w, h = surf.get_size()
+        if w <= max_w or w <= 0:
+            return surf
+        new_w = max(1, int(round(max(max_w, w * min_scale))))
+        return pygame.transform.smoothscale(surf, (new_w, h))
+
+    def draw_train_type(self, train_type: str, type_color: tuple) -> None:
+        if not train_type:
+            return
+        entry = self._train_types.get(train_type, {})
+        eng = (entry.get("english_short") or entry.get("english") or train_type).replace("\n", " ").strip()
+        words = eng.split()
+        if len(words) >= 3:
+            lines = [words[0], " ".join(words[1:])]
+        elif len(words) == 2 and len(eng) > 8:
+            lines = words
+        else:
+            lines = [eng]
+
+        t = _TUNEABLES_TRAIN_TYPE
+        box_w = max(2 * t["cell_w"] + t["col_gap"], TRAIN_TYPE_RECT.width - 10)
+        box_h = 2 * t["cell_h"] + t["row_gap"]
+        color = tuple(type_color)
+        ow = max(0.0, float(t["outline_w"]))
+        fe = max(0.0, float(t["outline_feather"]))
+        oc = tuple(t["outline_color"])
+        size = 26 if len(lines) > 1 else 36
+
+        rendered = []
+        for line in lines:
+            key = (line, color, size, box_w, ow, fe, oc)
+            img = self._en_type_cache.get(key)
+            if img is None:
+                font = self._en_font(self._EN_BOLD_FACE, size * _TYPE_SUPERSAMPLE, italic=True)
+                core = font.render(line, True, color)
+                max_ss = max(1, int(box_w * _TYPE_SUPERSAMPLE))
+                if core.get_width() > max_ss:
+                    core = pygame.transform.smoothscale(core, (max_ss, core.get_height()))
+                img = self._outlined(core, ow, fe, oc)
+                self._en_type_cache[key] = img
+            rendered.append(img)
+
+        gap = 2
+        inks = [img.get_bounding_rect() for img in rendered]
+        # Align near the top of the header (matching IRL Rapid / 快速 height).
+        y = round(t["box_y"]) + (0 if len(rendered) > 1 else 2)
+        cx = TRAIN_TYPE_RECT.centerx
+        with clip(self.screen, TRAIN_TYPE_RECT):
+            for img, ink in zip(rendered, inks):
+                self.screen.blit(img, (round(cx - ink.w / 2.0 - ink.x), round(y - ink.y)))
+                y += ink.h + gap
+
+    def draw_destination(self, dest_text: str, route_name: str) -> None:
+        if not dest_text:
+            return
+        t = _TUNEABLES_DESTINATION
+        eng = (self._translations.get(dest_text, {}).get("english") or dest_text).replace("\n", " ").strip()
+        text = f"for {eng}"
+        font = self._en_font(self._EN_MED_FACE, 25)
+        surf = font.render(text, True, tuple(t["color"]))
+        max_w = max(40, DESTINATION_RECT.right - round(t["x"]) - 4)
+        surf = self._fit_surface(surf, max_w, min_scale=0.55)
+        ink = surf.get_bounding_rect()
+        y = round(DESTINATION_RECT.centery - ink.h / 2.0 - ink.y)
+        with clip(self.screen, DESTINATION_RECT):
+            self.screen.blit(surf, (round(t["x"]), y))
+
+    def draw_prefix(self, prefix_text: str) -> None:
+        if not prefix_text:
+            return
+        base = _TUNEABLES_PREFIX
+        lines = self._PREFIX_EN.get(prefix_text, (prefix_text,))
+        size = 20 if len(lines) > 1 else 26
+        font = self._en_font(self._EN_MED_FACE, size)
+        right = base["x"] + base["cells"] * base["cell_adv"]
+        color = tuple(base["color"])
+        pitch = 22
+        base_y = round(base["y"])
+        with clip(self.screen, PREFIX_RECT):
+            for i, line in enumerate(lines):
+                surf = font.render(line, True, color)
+                surf = self._fit_surface(surf, max(30, PREFIX_RECT.width - 4), min_scale=0.55)
+                y = base_y - (len(lines) - 1 - i) * pitch
+                self.screen.blit(surf, (round(right - surf.get_width()), y))
+
+    def draw_station(self, station_text: str) -> None:
+        if not station_text:
+            return
+        eng = (self._translations.get(station_text, {}).get("english") or station_text).replace("\n", " ").strip()
+        if not eng:
+            return
+        t = _TUNEABLES_STATION_NAME
+        p = _TUNEABLES_STATION_PLATE
+        bw = int(math.ceil(max(0.0, float(p["border_w"]))))
+        inner = STATION_PLATE_RECT.inflate(-2 * bw, -2 * bw)
+        if self._has_badge:
+            avail_left = BADGE_RECT.right + 8
+            avail_right = inner.right - 8
+        else:
+            avail_left = inner.left + 8
+            avail_right = inner.right - 8
+        max_w = max(80, avail_right - avail_left)
+        avail_cx = (avail_left + avail_right) / 2.0
+        color = tuple(t["color"])
+
+        # IRL E233 uses HelveticaNeue-Medium at full plate height (~76pt), condensing horizontally as needed.
+        # Anchor by font baseline to the station-code square's bottom so names with/without descenders
+        # (e.g. Hachiōji vs Takao) sit on the exact same baseline aligned with the JC badge.
+        font = self._en_font(self._EN_MED_FACE, 76)
+        surf = font.render(eng, True, color)
+        if surf.get_width() <= max_w / 0.50:
+            surf = self._fit_surface(surf, max_w, min_scale=0.50)
+            ink = surf.get_bounding_rect()
+            x = round(avail_cx - ink.w / 2.0 - ink.x)
+            baseline_y = _TUNEABLES_STATION_BADGE["y"] + _TUNEABLES_STATION_BADGE["h"] - 2
+            y = round(baseline_y - font.get_ascent())
+            with clip(self.screen, inner):
+                self.screen.blit(surf, (x, y))
+            return
+
+        # Two-line wrap for very long multi-word names (e.g. "Narita Airport Terminal 1").
+        words = eng.split(" ")
+        mid = max(1, len(words) // 2)
+        lines = [" ".join(words[:mid]), " ".join(words[mid:])] if len(words) > 1 else [eng]
+        font2 = self._en_font(self._EN_MED_FACE, 38)
+        surfs = [self._fit_surface(font2.render(ln, True, color), max_w, min_scale=0.55) for ln in lines]
+        inks = [s.get_bounding_rect() for s in surfs]
+        gap = 4
+        total_h = sum(r.h for r in inks) + gap * (len(surfs) - 1)
+        y = inner.centery - total_h / 2.0
+        with clip(self.screen, inner):
+            for s, ink in zip(surfs, inks):
+                self.screen.blit(s, (round(avail_cx - ink.w / 2.0 - ink.x), round(y - ink.y)))
+                y += ink.h + gap
+
+
 class UpperDisplay:
     """E233-0 Upper LCD manager — owns state and the mode cycler, delegates drawing."""
 
@@ -1772,11 +1948,9 @@ class UpperDisplay:
         # interchange variant. Same source E235 reads.
         self.stations = load_json_relative("data/stations.json")
 
-        # FURIGANA is its own renderer now; ENGLISH still resolves to the kanji
-        # one (WIP § 4 — deferred, and all three modes render until it lands).
         self.japanese_display = JapaneseDisplay(screen, route_data, stops)
         self.furigana_display = FuriganaDisplay(screen, route_data, stops)
-        self.english_display = self.japanese_display
+        self.english_display = EnglishDisplay(screen, route_data, stops)
 
         self.mode_displays = {
             DisplayMode.KANJI: self.japanese_display,

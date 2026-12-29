@@ -1256,7 +1256,12 @@ class AutoDriver:
 
                     self._maybe_auto_sta(badge, r.countdown_s)
 
-                    self._stop_event.wait(self.interval_s)
+                    # Fast-poll (0.5s) while stopped at a platform or in final approach (<= 150m)
+                    # so arrival -> PIDS "arrived" and Auto-STA start/stop land within ~0.5s
+                    # instead of waiting up to a full 3s cruise interval.
+                    near_or_stopped = badge == "STOPPED" or (d_val is not None and d_val <= 150)
+                    wait_s = min(self.interval_s, 0.5) if near_or_stopped else self.interval_s
+                    self._stop_event.wait(wait_s)
                 except Exception as e:
                     print(f"[AutoDriver] Error in capture loop: {e}")
                     self._stop_event.wait(self.interval_s)
@@ -1284,7 +1289,10 @@ class AutoDriver:
             return
         if not getattr(self.sim, "auto_sta_enabled", True):
             return
-        if not self.sim.state.at_station or countdown_s is None:
+        # Allow firing on the SAME poll that detected arrival (pending_next_pa just set):
+        # app.py processes pending_next_pa before pending_sta_start so STA starts on the
+        # exact same frame PIDS flips to "arrived" instead of waiting another poll cycle.
+        if not (self.sim.state.at_station or self.sim.pending_next_pa) or countdown_s is None:
             return
         curr = self.sim.state.curr_stop
         if self._sta_start_target is None or self._sta_start_target[0] != curr:
@@ -1575,8 +1583,12 @@ class AutoDriver:
     def _fire_arrival(self) -> None:
         # Coupling: arrival is valid only while the app is approaching its target
         # (at_station=False) — that target IS curr_stop, so no segment anchor is
-        # needed. If still parked (1C), departure hasn't fired — premature.
+        # needed. If still parked (1C), departure hasn't fired (or hasn't landed
+        # on the main thread yet on a short leg like Tokyo -> Hatchobori where
+        # distance <= lead_m is already true at departure). Unlatch arrival_observed
+        # so the next poll retries FIRE_ARRIVAL once the app is in APPROACHING.
         if self.sim.state.at_station:
+            self._detector.arrival_observed = False
             print(f"          [AD] >>> SKIPPED arrival fire (app parked at stop {self.sim.state.curr_stop}; departure not fired)")
             return
         curr = self.sim.state.curr_stop

@@ -710,7 +710,9 @@ class UpperDisplay:
             #     cnt_pa < len(pa)-1.
             #   STOPPING: extras are pa_at_station[0..] (cnt starts at -1).
             #     Flash while cnt_pa_at_station < len(pa_at_station)-1.
-            if self.at_station:
+            if self.route_data.get("pids_only"):
+                show_yellow = False
+            elif self.at_station:
                 pa_at_st = stop.get("pa_at_station", [])
                 show_yellow = len(pa_at_st) > 0 and self.cnt_pa_at_station < len(pa_at_st) - 1
             else:

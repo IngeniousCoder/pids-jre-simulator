@@ -780,15 +780,6 @@ class PASimulator:
                 self.pending_silent_advance = None
                 if self.state.at_station:
                     self._silent_advance_to(target)
-            # Auto-STA signals from AutoDriver thread (hard-stop takes precedence over start).
-            if getattr(self, "pending_sta_stop", False):
-                self.pending_sta_stop = False
-                self.pending_sta_start = False
-                self.audio.stop_sta()
-            elif getattr(self, "pending_sta_start", False):
-                self.pending_sta_start = False
-                if getattr(self, "auto_sta_enabled", True) and self.state.at_station and not self.audio.is_sta_playing():
-                    self._next_sta()
             # Gate consumption on audio: `_next_pa` no-ops while a PA is mid-play
             # (PA-blocks-PA, line 599). Without this gate, an auto-fire's
             # single-shot `pending_next_pa` would be reset before _next_pa got a
@@ -818,6 +809,20 @@ class PASimulator:
                     self.audio.pause_sta()
                 else:
                     self.audio.pause_pa()
+            # Auto-STA signals from AutoDriver thread (hard-stop takes precedence over start).
+            # Checked AFTER pending_next_pa so when arrival + Auto-STA fire on the same poll,
+            # _next_pa() lands in at_station=True first and STA starts on the exact same frame.
+            if getattr(self, "pending_sta_stop", False):
+                self.pending_sta_stop = False
+                self.pending_sta_start = False
+                self.audio.stop_sta()
+            elif getattr(self, "pending_sta_start", False):
+                if getattr(self, "auto_sta_enabled", True) and self.state.at_station:
+                    self.pending_sta_start = False
+                    if not self.audio.is_sta_playing():
+                        self._next_sta()
+                elif not getattr(self, "auto_sta_enabled", True) or not getattr(self, "pending_next_pa", False):
+                    self.pending_sta_start = False
                 # Throttle: End is stateful (each press changes which stream
                 # is paused) so frame-rate polling without a delay would
                 # collapse a single tap into "pause STA then pause PA" on

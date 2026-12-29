@@ -190,11 +190,15 @@ class TrainInfoDisplay:
         # is nothing to say (§ 15.3, no disruption no page); this only keeps an
         # empty pool from raising on construction.
         self.message = self.pool[0] if self.pool else None
+        self._english = False
         self._fonts: dict = {}
         self._cache: dict = {}
 
     def set_state(self, state) -> None:
         self.state = state
+
+    def set_english(self, is_english: bool) -> None:
+        self._english = bool(is_english)
 
     def set_message(self, message: dict) -> None:
         """Show `message` (`{"line", "status", "body"}`) from the next frame."""
@@ -277,6 +281,59 @@ class TrainInfoDisplay:
             surf, pad = self._cells("grid", size, row, adv)
             self.screen.blit(surf, (int(round(x)) - pad, int(round(top))))
 
+    def _draw_english_table(self) -> None:
+        """IRL E233-0 English Train Information 4-row table (Line / Direction / Status / Cause)."""
+        m = self.message
+        rows = [
+            ("Line", m.get("line_en") or m.get("line") or ""),
+            ("Direction", m.get("direction_en") or "Inbound and outbound lines"),
+            ("Status", m.get("status_en") or m.get("status") or ""),
+            ("Cause", m.get("cause_en") or "—"),
+        ]
+        tbl_x, tbl_y = 26, 212
+        hdr_w, val_w = 128, 460
+        row_h = 44
+        hdr_bg = (176, 189, 210)
+        border = (78, 86, 100)
+        ink = (18, 22, 28)
+
+        hdr_font = lcd_font("HelveticaNeue-Medium.otf", 24)
+        val_font = lcd_font("HelveticaNeue-Medium.otf", 24)
+
+        for i, (label, value) in enumerate(rows):
+            ry = tbl_y + i * row_h
+            hdr_rect = pygame.Rect(tbl_x, ry, hdr_w, row_h)
+            val_rect = pygame.Rect(tbl_x + hdr_w, ry, val_w, row_h)
+            pygame.draw.rect(self.screen, hdr_bg, hdr_rect)
+            pygame.draw.rect(self.screen, border, hdr_rect, 1)
+            pygame.draw.rect(self.screen, border, val_rect, 1)
+
+            hs = hdr_font.render(label, True, ink)
+            if hs.get_width() > hdr_w - 14:
+                hs = pygame.transform.smoothscale(hs, (hdr_w - 14, hs.get_height()))
+            h_ink = hs.get_bounding_rect()
+            self.screen.blit(hs, (hdr_rect.left + 8, round(hdr_rect.centery - h_ink.h / 2.0 - h_ink.y)))
+
+            vs = val_font.render(value, True, ink)
+            max_vw = val_w - 18
+            if vs.get_width() > max_vw:
+                vs = pygame.transform.smoothscale(vs, (max_vw, vs.get_height()))
+            v_ink = vs.get_bounding_rect()
+            self.screen.blit(vs, (val_rect.left + 10, round(val_rect.centery - v_ink.h / 2.0 - v_ink.y)))
+
+        # Bottom-right folded page badge (matching IRL 2/2 corner box).
+        badge = pygame.Rect(tbl_x + hdr_w + val_w - 50, tbl_y + len(rows) * row_h + 26, 50, 38)
+        pygame.draw.rect(self.screen, (162, 175, 198), badge)
+        pygame.draw.polygon(
+            self.screen,
+            (92, 102, 120),
+            [(badge.right, badge.bottom), (badge.right - 12, badge.bottom), (badge.right, badge.bottom - 12)],
+        )
+        pf = lcd_font("HelveticaNeue-Medium.otf", 20)
+        ps = pf.render("2/2", True, ink)
+        p_ink = ps.get_bounding_rect()
+        self.screen.blit(ps, (round(badge.centerx - p_ink.w / 2.0 - p_ink.x - 2), round(badge.centery - p_ink.h / 2.0 - p_ink.y - 2)))
+
     def show_stops(self, state, current_time: float = 0.0) -> None:
         """Draw the whole page. Pure render — mutates nothing but the surface."""
         del current_time
@@ -286,7 +343,10 @@ class TrainInfoDisplay:
         pygame.draw.rect(self.screen, LOWER_BG, TRAIN_INFO_RECT)
         self._draw_pill()
         if self.message is not None:
-            self._draw_text()
+            if self._english:
+                self._draw_english_table()
+            else:
+                self._draw_text()
 
     def draw(self, current_time: float = 0.0) -> None:
         self.show_stops(self.state, current_time)
