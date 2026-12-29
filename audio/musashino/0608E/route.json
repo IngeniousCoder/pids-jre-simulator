@@ -27,157 +27,261 @@
             "name": "南船橋",
             "pa": [],
             "time": 0,
-            "sta_code": "JE11"
+            "sta_code": "JE11",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "西船橋",
             "pa": [],
             "time": 6,
-            "sta_code": "JM10"
+            "sta_code": "JM10",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "船橋法典",
             "pa": [],
             "time": 3,
-            "sta_code": "JM11"
+            "sta_code": "JM11",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "市川大野",
             "pa": [],
             "time": 3,
-            "sta_code": "JM12"
+            "sta_code": "JM12",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "東松戸",
             "pa": [],
             "time": 3,
-            "sta_code": "JM13"
+            "sta_code": "JM13",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新八柱",
             "pa": [],
             "time": 3,
-            "sta_code": "JM14"
+            "sta_code": "JM14",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新松戸",
             "pa": [],
             "time": 4,
-            "sta_code": "JM15"
+            "sta_code": "JM15",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "南流山",
             "pa": [],
             "time": 3,
-            "sta_code": "JM16"
+            "sta_code": "JM16",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "三郷",
             "pa": [],
             "time": 3,
-            "sta_code": "JM17"
+            "sta_code": "JM17",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新三郷",
             "pa": [],
             "time": 3,
-            "sta_code": "JM18"
+            "sta_code": "JM18",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "吉川美南",
             "pa": [],
             "time": 2,
-            "sta_code": "JM19"
+            "sta_code": "JM19",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "吉川",
             "pa": [],
             "time": 3,
-            "sta_code": "JM20"
+            "sta_code": "JM20",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "越谷 レイクタウン",
             "pa": [],
             "time": 3,
-            "sta_code": "JM21"
+            "sta_code": "JM21",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "南越谷",
             "pa": [],
             "time": 3,
-            "sta_code": "JM22"
+            "sta_code": "JM22",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "東川口",
             "pa": [],
             "time": 4,
-            "sta_code": "JM23"
+            "sta_code": "JM23",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "東浦和",
             "pa": [],
             "time": 4,
-            "sta_code": "JM24"
+            "sta_code": "JM24",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "南浦和",
             "pa": [],
             "time": 4,
-            "sta_code": "JM25"
+            "sta_code": "JM25",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "武蔵浦和",
             "pa": [],
             "time": 3,
-            "sta_code": "JM26"
+            "sta_code": "JM26",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "西浦和",
             "pa": [],
             "time": 3,
-            "sta_code": "JM27"
+            "sta_code": "JM27",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "北朝霞",
             "pa": [],
             "time": 4,
-            "sta_code": "JM28"
+            "sta_code": "JM28",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新座",
             "pa": [],
             "time": 4,
-            "sta_code": "JM29"
+            "sta_code": "JM29",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "東所沢",
             "pa": [],
             "time": 4,
-            "sta_code": "JM30"
+            "sta_code": "JM30",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新秋津",
             "pa": [],
             "time": 3,
-            "sta_code": "JM31"
+            "sta_code": "JM31",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "新小平",
             "pa": [],
             "time": 5,
-            "sta_code": "JM32"
+            "sta_code": "JM32",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "西国分寺",
             "pa": [],
             "time": 4,
-            "sta_code": "JM33"
+            "sta_code": "JM33",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "北府中",
             "pa": [],
             "time": 3,
-            "sta_code": "JM34"
+            "sta_code": "JM34",
+            "sta": [
+                "jre-ikst-002-01"
+            ],
+            "sta_cut": 6.8
         },
         {
             "name": "府中本町",

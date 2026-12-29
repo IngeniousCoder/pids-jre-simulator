@@ -462,6 +462,7 @@
   "setup_tims.band.pause": { "en": "Pause", "zh_HK": "暫停", "zh_CN": "暂停" },
   "setup_tims.band.resume": { "en": "Play", "zh_HK": "繼續", "zh_CN": "继续" },
   "setup_tims.band.save": { "en": "Save\nPlot", "zh_HK": "保存\n記錄", "zh_CN": "保存\n曲线" },
+  "setup_tims.band.sta": { "en": "Auto\nSTA", "zh_HK": "自動\n鈴聲", "zh_CN": "自动\n铃声" },
   "setup_tims.stream.heading": { "en": "Remote Control", "zh_HK": "遠端控制", "zh_CN": "远程控制" },
   "setup_tims.stream.mode_label": { "en": "Access", "zh_HK": "存取範圍", "zh_CN": "访问范围" },
   "setup_tims.stream.mode.off": { "en": "Off", "zh_HK": "關閉", "zh_CN": "关闭" },

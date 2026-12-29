@@ -20,7 +20,7 @@
             "sta": [
                 "JT01_TYO"
             ],
-            "sta_cut": 5.74,
+            "sta_cut": 11.8,
             "time": 0,
             "sta_code": "JT01"
         },
@@ -32,7 +32,7 @@
             "sta": [
                 "JT02_SMB"
             ],
-            "sta_cut": 11.34,
+            "sta_cut": 11.8,
             "time": 2,
             "sta_code": "JT02"
         },
@@ -45,7 +45,7 @@
             "sta": [
                 "JT03_SGW"
             ],
-            "sta_cut": 17.47,
+            "sta_cut": 11.8,
             "time": 5,
             "sta_code": "JT03"
         },
@@ -71,7 +71,7 @@
             "sta": [
                 "JT05_YHM"
             ],
-            "sta_cut": 8.37,
+            "sta_cut": 11.8,
             "time": 8,
             "sta_code": "JT05"
         },
@@ -84,7 +84,7 @@
             "sta": [
                 "JT06_TTK"
             ],
-            "sta_cut": 11.23,
+            "sta_cut": 11.8,
             "time": 10,
             "sta_code": "JT06"
         },
@@ -97,7 +97,7 @@
             "sta": [
                 "JT07_OFN"
             ],
-            "sta_cut": 11.2,
+            "sta_cut": 11.8,
             "time": 6,
             "sta_code": "JT07"
         },
@@ -162,7 +162,7 @@
             "sta": [
                 "JT12"
             ],
-            "sta_cut": 11.3,
+            "sta_cut": 11.8,
             "time": 4,
             "sta_code": "JT12"
         },
@@ -205,7 +205,7 @@
             "sta": [
                 "JT15"
             ],
-            "sta_cut": 11.28,
+            "sta_cut": 11.8,
             "time": 5,
             "sta_code": "JT15"
         },
@@ -231,7 +231,7 @@
             "sta": [
                 "JT17"
             ],
-            "sta_cut": 16.41,
+            "sta_cut": 11.8,
             "time": 3,
             "sta_code": "JT17"
         },
@@ -244,7 +244,7 @@
             "sta": [
                 "JT18"
             ],
-            "sta_cut": 9.98,
+            "sta_cut": 11.8,
             "time": 5,
             "sta_code": "JT18"
         },
@@ -257,7 +257,7 @@
             "sta": [
                 "JT19"
             ],
-            "sta_cut": 9.94,
+            "sta_cut": 11.8,
             "time": 5,
             "sta_code": "JT19"
         },
@@ -270,7 +270,7 @@
             "sta": [
                 "JT20"
             ],
-            "sta_cut": 9.99,
+            "sta_cut": 11.8,
             "time": 4,
             "sta_code": "JT20"
         },

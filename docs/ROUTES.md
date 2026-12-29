@@ -23,15 +23,15 @@
 | <img src="../data/line_icons/JU.png" width="20"> | 宇都宮線 | 3520M | 快速ラビット | 上野 |
 | <img src="../data/line_icons/JO.png" width="20"> | 総武快速線 | 0627F | 快速 | 千葉 |
 | <img src="../data/line_icons/JO.png" width="20"> | 総武快速線 | 1217F | 快速 | 成田空港 |
-| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 1135M | 普通 | 土浦 |
-| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 1157M | 普通 | 土浦 |
-| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 1177M | 普通 | 勝田 |
-| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO AUDIO)* | 3181M | 特別快速 | 土浦 |
-| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO AUDIO)* | 0608E | 各駅停車 | 府中本町 |
-| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO AUDIO)* | 0620E | 各駅停車 | 府中本町 |
-| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO AUDIO)* | 0854E | 各駅停車 | 東所沢 |
-| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO AUDIO)* | 1156E | 各駅停車 | 府中本町 |
-| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO AUDIO)* | 1230E | 各駅停車 | 府中本町 |
+| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO PA · STA)* | 1135M | 普通 | 土浦 |
+| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO PA · STA)* | 1157M | 普通 | 土浦 |
+| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO PA · STA)* | 1177M | 普通 | 勝田 |
+| <img src="../data/line_icons/JJ.png" width="20"> | 常磐線 *(NO PA · STA)* | 3181M | 特別快速 | 土浦 |
+| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO PA · STA)* | 0608E | 各駅停車 | 府中本町 |
+| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO PA · STA)* | 0620E | 各駅停車 | 府中本町 |
+| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO PA · STA)* | 0854E | 各駅停車 | 東所沢 |
+| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO PA · STA)* | 1156E | 各駅停車 | 府中本町 |
+| <img src="../data/line_icons/JM.png" width="20"> | 武蔵野線 *(NO PA · STA)* | 1230E | 各駅停車 | 府中本町 |
 | | 仙山線 *(NO AUDIO)* | 0825M | 普通 | 山形 |
 | | 仙山線 *(NO AUDIO)* | 0837M | 普通 | 山形 |
 | | 仙山線 *(NO AUDIO)* | 1857M | 普通 | 愛子 |
@@ -40,4 +40,4 @@
 宇都宮線 `1545E` and 総武快速線 `1217F` run through onto another line — the LCD shows the
 combined journey, so their destinations sit beyond the line named here.
 
-常磐線 (`1135M`, `1157M`, `1177M`, `3181M`), 武蔵野線 (`0608E`, `0620E`, `0854E`, `1156E`, `1230E`), and 仙山線 (`0825M`, `0837M`, `1857M`, `3831M`) routes are **PIDS-only (NO AUDIO)** — only the visual LCD display is simulated. 東海道線 (`1525E`, `1531E`, `1567E`) routes are **NO PA · STA only** (pre-departure melodies enabled, PA announcements stripped).
+常磐線 (`1135M`, `1157M`, `1177M`, `3181M`), 武蔵野線 (`0608E`, `0620E`, `0854E`, `1156E`, `1230E`), and 東海道線 (`1525E`, `1531E`, `1567E`) routes are **NO PA · STA only** (pre-departure melodies enabled, PA announcements omitted). 仙山線 (`0825M`, `0837M`, `1857M`, `3831M`) routes are **PIDS-only (NO AUDIO)**.

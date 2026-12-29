@@ -257,6 +257,12 @@ class PASimulator:
         # to False after firing — so auto-fires take the same code path as manual
         # PageDown presses. See auto_input/README.md.
         self.pending_next_pa: bool = False
+        # Auto-STA (departure melody automation) — default ON, toggled via the top-band
+        # Auto STA button. Single-shot flags written by AutoDriver thread, consumed on
+        # the main thread in _handle_input_main.
+        self.auto_sta_enabled: bool = True
+        self.pending_sta_start: bool = False
+        self.pending_sta_stop: bool = False
 
         # Page Up is EDGE-triggered, unlike Page Down / End which are level-triggered
         # with a wait() throttle. `_next_sta` picks its branch from playback state, so a
@@ -586,17 +592,18 @@ class PASimulator:
             zoom=self.zoom,  # the band maps the pointer in, and the QR popup out, by the window's scale
             pids_only=self.pids_only,
             has_sta=self.has_sta,
+            auto_sta_enabled=self.auto_sta_enabled,
         )
 
     def _handle_band_click(self, pos) -> None:
         """Dispatch a click inside the status band's control cluster (hit-rects from the last render):
-        Save generates the drive report, Home stops PA + returns to the
-        setup screen (run() exits "home" → main.py re-shows setup).
+        Auto STA toggles departure-melody automation, Save generates the drive report, Home stops
+        PA + returns to the setup screen (run() exits "home" → main.py re-shows setup).
 
         ``pos`` is in CANVAS coordinates — the caller applies ``window_to_canvas`` first, because the
         band's hit-rects come from rendering into the canvas and know nothing about window zoom."""
         hits = self._band_hits
-        home, save = hits.get("home"), hits.get("save")
+        home, save, sta = hits.get("home"), hits.get("save"), hits.get("sta")
         if home is not None and home.collidepoint(pos):
             status_band.press_flash(self.debug_surface, home, "home")
             self.exit_action = "home"
@@ -606,6 +613,11 @@ class PASimulator:
             from auto_input import generate_report  # local import: defer dxcam pull
 
             generate_report(self)
+        elif sta is not None and sta.collidepoint(pos):
+            self.auto_sta_enabled = not self.auto_sta_enabled
+            if not self.auto_sta_enabled and self.audio.is_sta_playing():
+                self.audio.stop_sta()
+            status_band.press_flash(self.debug_surface, sta, "sta")
 
     # ──────────────────────────── input handling ────────────────────────────
     def _click_target(self, lcd_x: int, lcd_y: int) -> Optional[int]:
@@ -768,6 +780,15 @@ class PASimulator:
                 self.pending_silent_advance = None
                 if self.state.at_station:
                     self._silent_advance_to(target)
+            # Auto-STA signals from AutoDriver thread (hard-stop takes precedence over start).
+            if getattr(self, "pending_sta_stop", False):
+                self.pending_sta_stop = False
+                self.pending_sta_start = False
+                self.audio.stop_sta()
+            elif getattr(self, "pending_sta_start", False):
+                self.pending_sta_start = False
+                if getattr(self, "auto_sta_enabled", True) and self.state.at_station and not self.audio.is_sta_playing():
+                    self._next_sta()
             # Gate consumption on audio: `_next_pa` no-ops while a PA is mid-play
             # (PA-blocks-PA, line 599). Without this gate, an auto-fire's
             # single-shot `pending_next_pa` would be reset before _next_pa got a

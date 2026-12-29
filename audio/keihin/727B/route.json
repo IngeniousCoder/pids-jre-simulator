@@ -31,7 +31,7 @@
             "sta": [
                 "JK46-south"
             ],
-            "sta_cut": 7.94,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK46"
         },
@@ -43,7 +43,7 @@
             "sta": [
                 "JK45-south"
             ],
-            "sta_cut": 8.0,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK45"
         },
@@ -55,7 +55,7 @@
             "sta": [
                 "JK44-south"
             ],
-            "sta_cut": 7.96,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK44"
         },
@@ -79,7 +79,7 @@
             "sta": [
                 "JK42-south"
             ],
-            "sta_cut": 9.41,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK42"
         },
@@ -92,7 +92,7 @@
             "sta": [
                 "JK41-south"
             ],
-            "sta_cut": 10.69,
+            "sta_cut": 8.65,
             "time": 4,
             "sta_code": "JK41"
         },
@@ -105,7 +105,7 @@
             "sta": [
                 "JK40-south"
             ],
-            "sta_cut": 9.67,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK40"
         },
@@ -118,7 +118,7 @@
             "sta": [
                 "JK39-south"
             ],
-            "sta_cut": 10.54,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK39"
         },
@@ -143,7 +143,7 @@
             "sta": [
                 "JK37-south"
             ],
-            "sta_cut": 9.65,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK37"
         },
@@ -155,7 +155,7 @@
             "sta": [
                 "JK36-south"
             ],
-            "sta_cut": 9.7,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK36"
         },
@@ -167,7 +167,7 @@
             "sta": [
                 "JK35-south"
             ],
-            "sta_cut": 10.0,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK35"
         },
@@ -191,7 +191,7 @@
             "sta": [
                 "JK33-south"
             ],
-            "sta_cut": 8.51,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK33"
         },
@@ -227,7 +227,7 @@
             "sta": [
                 "JK30_UEN-south"
             ],
-            "sta_cut": 4.55,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK30"
         },
@@ -239,7 +239,7 @@
             "sta": [
                 "JK29-south"
             ],
-            "sta_cut": 8.26,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK29"
         },
@@ -251,7 +251,7 @@
             "sta": [
                 "JK28_AKB-south"
             ],
-            "sta_cut": 8.25,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK28"
         },
@@ -263,7 +263,7 @@
             "sta": [
                 "JK27_KND-south"
             ],
-            "sta_cut": 8.43,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK27"
         },
@@ -275,7 +275,7 @@
             "sta": [
                 "JK26_TYO-south"
             ],
-            "sta_cut": 7.0,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK26"
         },
@@ -287,7 +287,7 @@
             "sta": [
                 "JK25-south"
             ],
-            "sta_cut": 6.99,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK25"
         },
@@ -299,7 +299,7 @@
             "sta": [
                 "JK24_SMB-south"
             ],
-            "sta_cut": 8.55,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK24"
         },
@@ -311,7 +311,7 @@
             "sta": [
                 "JK23_HMC-south"
             ],
-            "sta_cut": 9.0,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK23"
         },
@@ -323,7 +323,7 @@
             "sta": [
                 "JK22-south"
             ],
-            "sta_cut": 9.12,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK22"
         },
@@ -335,7 +335,7 @@
             "sta": [
                 "JK20_SGW-south"
             ],
-            "sta_cut": 5.98,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK20"
         },
@@ -348,7 +348,7 @@
             "sta": [
                 "JK19-south"
             ],
-            "sta_cut": 10.08,
+            "sta_cut": 8.65,
             "time": 4,
             "sta_code": "JK19"
         },
@@ -361,7 +361,7 @@
             "sta": [
                 "JK18-south"
             ],
-            "sta_cut": 9.28,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK18"
         },
@@ -387,7 +387,7 @@
             "sta": [
                 "JK16_KWS-south"
             ],
-            "sta_cut": 9.17,
+            "sta_cut": 8.65,
             "time": 5,
             "sta_code": "JK16"
         },
@@ -400,7 +400,7 @@
             "sta": [
                 "JK15-south"
             ],
-            "sta_cut": 18.71,
+            "sta_cut": 8.65,
             "time": 4,
             "sta_code": "JK15"
         },
@@ -413,7 +413,7 @@
             "sta": [
                 "JK15-south"
             ],
-            "sta_cut": 18.71,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK14"
         },
@@ -426,7 +426,7 @@
             "sta": [
                 "JK13-south"
             ],
-            "sta_cut": 10.34,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK13"
         },
@@ -438,7 +438,7 @@
             "sta": [
                 "JK12_YHM-south"
             ],
-            "sta_cut": 18.97,
+            "sta_cut": 8.65,
             "time": 4,
             "sta_code": "JK12"
         },
@@ -450,7 +450,7 @@
             "sta": [
                 "JK11-south"
             ],
-            "sta_cut": 10.22,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK11"
         },
@@ -474,7 +474,7 @@
             "sta": [
                 "JK09-south"
             ],
-            "sta_cut": 19.32,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK09"
         },
@@ -486,7 +486,7 @@
             "sta": [
                 "JK08-south"
             ],
-            "sta_cut": 19.4,
+            "sta_cut": 8.65,
             "time": 2,
             "sta_code": "JK08"
         },
@@ -499,7 +499,7 @@
             "sta": [
                 "JK07-south"
             ],
-            "sta_cut": 6.84,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK07"
         },
@@ -512,7 +512,7 @@
             "sta": [
                 "JK06-south"
             ],
-            "sta_cut": 9.69,
+            "sta_cut": 8.65,
             "time": 3,
             "sta_code": "JK06"
         },

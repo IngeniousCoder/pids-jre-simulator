@@ -56,6 +56,7 @@ class ResolutionProfile:
     distance_value_bbox: tuple[int, int, int, int]
     speed_value_bbox: tuple[int, int, int, int]
     speed_limit_value_bbox: tuple[int, int, int, int]
+    countdown_value_bbox: tuple[int, int, int, int]
     # Scale relative to 1440p. Used by seg_for_scale() in ocr.py to derive
     # per-resolution segmentation thresholds.
     scale: float
@@ -90,6 +91,7 @@ PROFILE_2560_1440 = ResolutionProfile(
     distance_value_bbox      = (120, 314, 230,  55),
     speed_value_bbox         = (120, 165, 230,  55),
     speed_limit_value_bbox   = (120, 215, 230,  55),
+    countdown_value_bbox     = (181,  75, 123,  40),
     scale                    = 1.0,
 )
 # fmt: on
@@ -124,6 +126,7 @@ PROFILE_1920_1080 = ResolutionProfile(
     distance_value_bbox      = _scale_bbox((120, 314, 230,  55), _S),
     speed_value_bbox         = _scale_bbox((120, 165, 230,  55), _S),
     speed_limit_value_bbox   = _scale_bbox((120, 215, 230,  55), _S),
+    countdown_value_bbox     = _scale_bbox((181,  75, 123,  40), _S),
     scale                    = _S,
 )
 # fmt: on
@@ -193,6 +196,7 @@ def _interpolate_profile(desktop_w: int, desktop_h: int, view_h: int, bar_y: int
         distance_value_bbox=_scale_bbox((120, 314, 230, 55), s),
         speed_value_bbox=_scale_bbox((120, 165, 230, 55), s),
         speed_limit_value_bbox=_scale_bbox((120, 215, 230, 55), s),
+        countdown_value_bbox=_scale_bbox((181, 75, 123, 40), s),
         scale=s,
         verified=False,
     )
@@ -282,6 +286,9 @@ SPEED_VALUE_BBOX = (120, 165, 230, 55)
 # Speed-limit (最高速度) row — red digits + dark "km/h" suffix. Sits between speed
 # and distance rows. Reader uses red color mask; suffix is dark so excluded by the mask.
 SPEED_LIMIT_VALUE_BBOX = (120, 215, 230, 55)
+# Row-2 countdown cell (発車まで / To Departure MM:SS) — trimmed inside the grey row box
+# to exclude the top/bottom row borders and right HUD edge.
+COUNTDOWN_VALUE_BBOX = (181, 75, 123, 40)
 # Badge area (Next/次停車駅 vs Stopping at/停車中). Same green pentagon shape across states;
 # only the text inside differs. Classified via pixel-diff against anchor templates.
 # Left + top edges trimmed off the original cell's scenery bleed-through zone (translucent

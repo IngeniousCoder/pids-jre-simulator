@@ -38,9 +38,9 @@
                 "chiba-minato-arr-up"
             ],
             "sta": [
-                "chiba-minato"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 10.2,
+            "sta_cut": 7.6,
             "time": 4,
             "sta_code": "JE17"
         },
@@ -51,9 +51,9 @@
                 "inage-kaigan-arr-up"
             ],
             "sta": [
-                "inage-kaigan"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 11.1,
+            "sta_cut": 7.6,
             "time": 4,
             "sta_code": "JE16"
         },
@@ -64,9 +64,9 @@
                 "kemigawahama-arr-up"
             ],
             "sta": [
-                "kemigawahama"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 11.5,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE15"
         },
@@ -90,7 +90,7 @@
                 "shin-narashino-arr-up"
             ],
             "sta": [
-                "shin-narashino"
+                "jre-ikst-001-01"
             ],
             "sta_cut": 7.6,
             "time": 4,
@@ -103,9 +103,9 @@
                 "minami-funabashi-arr-up"
             ],
             "sta": [
-                "minami-funabashi"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 11.9,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE11"
         },
@@ -116,9 +116,9 @@
                 "futamata-shimmachi-arr-up"
             ],
             "sta": [
-                "futamata-shimmachi"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 9.2,
+            "sta_cut": 7.6,
             "time": 4,
             "sta_code": "JE10"
         },
@@ -129,9 +129,9 @@
                 "ichikawa-shiohama-arr-up"
             ],
             "sta": [
-                "ichikawa-shiohama"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 8.5,
+            "sta_cut": 7.6,
             "time": 4,
             "sta_code": "JE09"
         },
@@ -142,9 +142,9 @@
                 "shin-urayasu-arr-up"
             ],
             "sta": [
-                "shin-urayasu"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 7.5,
+            "sta_cut": 7.6,
             "time": 2,
             "sta_code": "JE08"
         },
@@ -168,9 +168,9 @@
                 "kasai-rinkai-koen-arr-up"
             ],
             "sta": [
-                "kasai-rinkai-koen"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 10.9,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE06"
         },
@@ -181,9 +181,9 @@
                 "shin-kiba-arr-up"
             ],
             "sta": [
-                "shin-kiba"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 9.19,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE05"
         },
@@ -194,9 +194,9 @@
                 "shiomi-arr-up"
             ],
             "sta": [
-                "shiomi"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 11.1,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE04"
         },
@@ -207,9 +207,9 @@
                 "etchujima-arr-up"
             ],
             "sta": [
-                "etchujima"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 24.1,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE03"
         },
@@ -219,9 +219,9 @@
                 "etchujima-dep-up"
             ],
             "sta": [
-                "hatchobori"
+                "jre-ikst-001-01"
             ],
-            "sta_cut": 24.2,
+            "sta_cut": 7.6,
             "time": 3,
             "sta_code": "JE02"
         },

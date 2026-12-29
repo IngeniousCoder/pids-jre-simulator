@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import statistics
 import threading
@@ -80,6 +81,13 @@ DEFAULT_LEAD_M = 900
 # See auto_input/README.md § "Arrival lead — per-stop long-approach bump".
 LONG_APPROACH_BUMP_M = 400
 LONG_APPROACH_PA_SEC = 40.0
+# Auto-STA departure melody window (seconds remaining on row-2 countdown while STOPPED).
+# Start threshold is rolled randomly in [20, 30]s per stop for realism — if a dwell starts
+# at 00:20 (or lower), countdown <= threshold is immediately true so it starts right away.
+# Hard-stop STA immediately at <= 10s so the game's own closing-door announcement plays cleanly.
+AUTO_STA_START_MIN_S = 20
+AUTO_STA_START_MAX_S = 30
+AUTO_STA_STOP_S = 10
 
 
 class Layer3State:
@@ -790,6 +798,11 @@ class AutoDriver:
     # cached singleton for a (device, output, backend) tuple UNLESS the prior instance is
     # is_released — so releasing on teardown is what lets the next drive's OCR arm at all.
     _camera: Optional["dxcam.DXCamera"] = field(default=None, init=False)
+    # Per-stop latches for Auto-STA so each station rolls one start threshold in [20, 30]s,
+    # triggers start once (<= threshold) and hard-stop once (<= 10s), resetting on departure.
+    _sta_started_stop: Optional[int] = field(default=None, init=False)
+    _sta_stopped_stop: Optional[int] = field(default=None, init=False)
+    _sta_start_target: Optional[tuple[int, int]] = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         self._detector = _Detector(arrival_lead_m=self.lead_m)
@@ -1111,6 +1124,7 @@ class AutoDriver:
                         "stopping_offset_score": offset_score,
                         "speed_limit": sl_val,
                         "speed_limit_score": sl_score,
+                        "countdown_s": r.countdown_s,
                         "limit_change_ts": self._limit_change_ts,
                         # Per-field read outcome for the band's fault marks, already debounced.
                         # See `sampling.fault_states` for what the values mean and
@@ -1153,6 +1167,7 @@ class AutoDriver:
                                 "stopping_offset_score": offset_score,
                                 "speed_limit": sl_val,
                                 "speed_limit_score": sl_score,
+                                "countdown_s": r.countdown_s,
                                 "badge": badge,
                                 "badge_diff": b_diff,
                                 # Which classifier pass supplied the badge. A drive whose
@@ -1239,6 +1254,8 @@ class AutoDriver:
                         # reverse-engineered from the parked-while-moving sample runs.
                         _write_event(log_file, f"reentry_{committed.lower()}", self.sim.state.curr_stop, sample_ts)
 
+                    self._maybe_auto_sta(badge, r.countdown_s)
+
                     self._stop_event.wait(self.interval_s)
                 except Exception as e:
                     print(f"[AutoDriver] Error in capture loop: {e}")
@@ -1251,6 +1268,39 @@ class AutoDriver:
                     pass
 
         print("[AutoDriver] Stopped.")
+
+    def _maybe_auto_sta(self, badge: Optional[str], countdown_s: Optional[int]) -> None:
+        """Auto-STA departure melody trigger based on row-2 departure countdown.
+
+        Rolls a per-stop start threshold in [20, 30]s while parked (badge == STOPPED,
+        app at_station). Starts STA once countdown <= threshold (> 10s) — so a dwell
+        starting at 00:20 triggers immediately — and hard-stops STA at <= 10s.
+        Resets per-stop latches on departure (badge != STOPPED).
+        """
+        if badge != "STOPPED":
+            self._sta_started_stop = None
+            self._sta_stopped_stop = None
+            self._sta_start_target = None
+            return
+        if not getattr(self.sim, "auto_sta_enabled", True):
+            return
+        if not self.sim.state.at_station or countdown_s is None:
+            return
+        curr = self.sim.state.curr_stop
+        if self._sta_start_target is None or self._sta_start_target[0] != curr:
+            self._sta_start_target = (curr, random.randint(AUTO_STA_START_MIN_S, AUTO_STA_START_MAX_S))
+        start_s = self._sta_start_target[1]
+        if countdown_s <= AUTO_STA_STOP_S:
+            if self._sta_stopped_stop != curr:
+                self._sta_stopped_stop = curr
+                self._sta_started_stop = curr
+                self.sim.pending_sta_stop = True
+                print(f"          [AD] >>> AUTO-STA STOP (countdown={countdown_s}s <= {AUTO_STA_STOP_S}s)")
+        elif countdown_s <= start_s:
+            if self._sta_started_stop != curr:
+                self._sta_started_stop = curr
+                self.sim.pending_sta_start = True
+                print(f"          [AD] >>> AUTO-STA START (countdown={countdown_s}s <= target {start_s}s)")
 
     def _handle_event(self, event: str) -> None:
         if event == "STOPPED->MOVING":

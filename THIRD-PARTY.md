@@ -80,6 +80,20 @@ audio qualify, both mapped file-by-file in `audio/README.md`:
   `JRE-IKST-016-01` loops + 4 upbound secondary-track `JRE-IKST-016-04` loops, spliced onto
   each station's original closing-door announcement) — extracted from
   [JR Chuo Line Rapid New Station Departure Melody Standardized [JRE-IKST-016]](https://www.youtube.com/watch?v=z_hWdjpEKlA).
+- **Tōkaidō Line `JRE-IKST-021` departure melodies** (`audio/tokaido/sta/` + Joban 新橋) —
+  extracted from [【2026.8.1時点】JRE-IKST-021集(首都圏3番 東海道・東北本線汎用)](https://www.youtube.com/watch?v=QYc2AIUzMJo).
+- **Jōban Line `JRE-IKST-013` departure melodies** (`audio/joban/sta/`) —
+  extracted from [【全5種】JRE-IKST-013 常磐線発車メロディー 使用駅一覧](https://www.youtube.com/watch?v=HOyI5WZTDdY).
+- **Musashino Line `JRE-IKST-002` departure melodies** (`audio/musashino/sta/`) —
+  extracted from [【武蔵野線】JRE-IKST-002 全集](https://www.youtube.com/watch?v=SIEQuOexv08).
+- **Keiyō Line `JRE-IKST-001` departure melodies** (`audio/keiyo/sta/` + Musashino Keiyō section) —
+  extracted (melody only, door announcement removed) from [京葉線新汎用メロディ「JRE-IKST-001」全音色音声集](https://www.youtube.com/watch?v=cyQjl3Zjzb8).
+- **Keihin-Tōhoku & Negishi Line `JRE-IKST-007` departure melodies** (`audio/keihin/sta/`,
+  southbound `007-02` + Eiraku variant spliced onto existing closing-door announcements) —
+  extracted from [【全4種＋2】JRE-IKST-007 京浜東北・根岸線発車メロディー 使用駅一覧](https://www.youtube.com/watch?v=1dEwyuh6Dlg).
+- **Yamanote Line `JRE-IKST-010` departure melodies** (`audio/yamanote/sta/`,
+  inner-loop `010-02` spliced onto existing closing-door announcements) —
+  extracted from [【全4種】JRE-IKST-010 山手線発車メロディー 使用駅一覧](https://www.youtube.com/watch?v=rrcDaOMpftA).
 
 The Utsunomiya recordings come from:
 

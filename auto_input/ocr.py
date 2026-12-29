@@ -689,6 +689,66 @@ def read_distance(cell: np.ndarray, templates: Templates, seg: SegConfig | None 
     return _read_value(cell, templates, max_gap=_seg.distance_max_gap, seg=_seg)
 
 
+COUNTDOWN_MIN_SCORE = 0.72
+
+
+def read_countdown(cell: np.ndarray, templates: Templates, seg: SegConfig | None = None) -> tuple[int | None, str, float]:
+    """Read the row-2 MM:SS departure countdown cell (発車まで / To Departure).
+
+    Uses horizontal ink-run projection on the dark-text mask. Digits at 1080p are
+    20–22 px tall while the colon `:` is ~14 px tall (and 4 px wide), so filtering
+    by height cleanly isolates the 4 digits `[M, M, S, S]` without needing colon
+    templates. Returns ``(total_seconds, "MM:SS", min_score)`` or ``(None, "", 0.0)``.
+    """
+    _seg = seg or SEG_DEFAULT
+    gray = cell.mean(axis=2)
+    thr = _cell_dark_threshold(cell, _seg)
+    mask = (gray < thr).astype(np.uint8)
+    col_any = mask.any(axis=0)
+
+    runs: list[tuple[int, int]] = []
+    in_run = False
+    start = 0
+    for x, v in enumerate(col_any):
+        if v and not in_run:
+            start = x
+            in_run = True
+        elif not v and in_run:
+            runs.append((start, x))
+            in_run = False
+    if in_run:
+        runs.append((start, len(col_any)))
+
+    # Scale-aware minimum digit height (~56% of cell height: 17 px at 1080p, 22 px at 1440p).
+    # Digits are ~20–22 px tall at 1080p while the colon `:` is ~14 px tall.
+    min_h = max(10, int(round(cell.shape[0] * 0.56)))
+    digit_glyphs: list[np.ndarray] = []
+    for x0, x1 in runs:
+        ys = np.where(mask[:, x0:x1].any(axis=1))[0]
+        if len(ys) == 0:
+            continue
+        y0, y1 = int(ys[0]), int(ys[-1]) + 1
+        if (y1 - y0) >= min_h and (x1 - x0) >= 3:
+            digit_glyphs.append(mask[y0:y1, x0:x1])
+
+    if len(digit_glyphs) != 4:
+        return None, "", 0.0
+
+    chars: list[str] = []
+    scores: list[float] = []
+    for g in digit_glyphs:
+        ch, sc = templates.match(g)
+        chars.append(ch)
+        scores.append(sc)
+
+    min_score = min(scores)
+    raw = "".join(chars)
+    mm, ss = int(raw[:2]), int(raw[2:])
+    if ss >= 60 or min_score < COUNTDOWN_MIN_SCORE:
+        return None, f"{raw[:2]}:{raw[2:]}", min_score
+    return mm * 60 + ss, f"{raw[:2]}:{raw[2:]}", min_score
+
+
 # Speed domain grammar. Drivable top speed in JR EAST Train Sim Real is 135 km/h (no
 # line limit exceeds it); reads are accepted up to a small slack ceiling. The common
 # overshoot is a decimal slip: when the decimal-point bbox isn't detected (kerning

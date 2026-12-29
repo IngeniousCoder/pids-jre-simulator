@@ -812,7 +812,7 @@ def _band_vals(status, sim_state, stops, *, pids_only=False, has_sta=False):
     }
 
 
-def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, force_flash_on=False, home_inert=False, zoom=1, pids_only=False, has_sta=False):
+def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, force_flash_on=False, home_inert=False, zoom=1, pids_only=False, has_sta=False, auto_sta_enabled=True):
     """Persistent TIMS status band across the top. Drives off a live OCR `status` dict (auto_input
     shape: badge / inferred_state / segment_start_stop / speed / speed_limit / distance /
     stopping_offset_cm / last_fire / reentry_pending / paused, + `sim_state.curr_stop/cnt_pa` + `stops`
@@ -847,7 +847,7 @@ def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, f
     # Uniform squares, locale-INDEPENDENT: size to the worst-case control label across ALL locales, so
     # the [pause][save][home] cluster is identical in en / zh_HK / zh_CN (per-locale sizing made it jump).
     worst = 0
-    for _key in ("setup_tims.band.home", "setup_tims.band.pause", "setup_tims.band.resume", "setup_tims.band.save"):
+    for _key in ("setup_tims.band.home", "setup_tims.band.pause", "setup_tims.band.resume", "setup_tims.band.save", "setup_tims.band.sta"):
         for _loc in i18n.SUPPORTED_LANGS:
             _lab = i18n.t(_key, lang=_loc)
             _lw, _lh = lowres_text_size(_lab, i18n.pixel_font_for_lang(_loc, BAND_BTN_BOX_NATIVE), BAND_BTN_BOX_K, t["line_gap"])
@@ -856,6 +856,7 @@ def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, f
     btn_top = (BAND_H - btn_sz) // 2
     home_rect = pygame.Rect(width - btn_sz - HOME_MARGIN, btn_top, btn_sz, btn_sz)
     save_rect = pygame.Rect(home_rect.left - BAND_BTN_GAP - btn_sz, btn_top, btn_sz, btn_sz)
+    sta_rect = pygame.Rect(save_rect.left - BAND_BTN_GAP - btn_sz, btn_top, btn_sz, btn_sz)
     # NO PAUSE BUTTON. It was a play/pause toggle on the auto-driver and the
     # author never used it once (2026-08-30). Dropping it returns 70px — a
     # button, a gap — to the message strips, which is what E233-0's 640px canvas
@@ -964,7 +965,7 @@ def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, f
     _blit_readout(surf, *vals["dist"], rx, DIST_Y, num_font, unit_font, row_ink("dist"), CELL_UNIT_INK)
 
     # MESSAGE strips: two dim bars; active messages render BRIGHT YELLOW + FLASH (auto-clear when none)
-    msg_w = save_rect.left - MSG_GAP_R - MSG_X
+    msg_w = sta_rect.left - MSG_GAP_R - MSG_X
     msg_on = force_flash_on or (pygame.time.get_ticks() // MSG_FLASH_MS) % 2 == 0
     for i in range(2):
         sy = STRIP_Y1 + i * (STRIP_H + STRIP_GAP)
@@ -974,17 +975,20 @@ def render(surf, status=None, sim_state=None, stops=None, *, save_notice=None, f
             _, th = lowres_text_size(text, msg_font, MSG_K, 0)
             chrome.blit_lowres(surf, text, MSG_X + MSG_PAD_X, sy + (STRIP_H - th) // 2, msg_font, _MSG_YELLOW, MSG_K)
 
-    # Save/Pause are only wired in a live drive (sim_state present); in setup they're inert → SILVER.
+    # Save/Auto-STA are only wired in a live drive (sim_state present); in setup they're inert → SILVER.
     # Home is live everywhere EXCEPT the home screen itself (home_inert), where it's a no-op → SILVER.
     setup_ctx = sim_state is None
     dis_t = {**t, **chrome.DISABLED}
+    sta_disabled = setup_ctx or (pids_only and not has_sta)
+    sta_state = "pressed" if (not sta_disabled and auto_sta_enabled) else "normal"
+    draw_tims_button(surf, sta_rect, i18n.t("setup_tims.band.sta"), font=btn_font, t=dis_t if sta_disabled else t, state=sta_state)
     draw_tims_button(surf, save_rect, i18n.t("setup_tims.band.save"), font=btn_font, t=dis_t if setup_ctx else t)
     draw_tims_button(surf, home_rect, home_label, font=btn_font, t=dis_t if home_inert else t)
     global _stream_hovered
     _hovered_url = hovered_qr  # the flip hook draws the popup once the screen is done painting
     _stream_hovered = hovered_qr is not None  # holds the drive band's row-0 timer — see `_row0_drive`
     _update_hover_cursor()  # after the rects are current, so the hand tracks what was just drawn
-    return {"home": home_rect, "save": save_rect}
+    return {"home": home_rect, "save": save_rect, "sta": sta_rect}
 
 
 # Band control buttons flash yellow on press — the TIMS "registered" feedback every clickable
@@ -996,6 +1000,7 @@ _BAND_BTN_LABEL_KEYS = {
     "pause": "setup_tims.band.pause",
     "resume": "setup_tims.band.resume",
     "save": "setup_tims.band.save",
+    "sta": "setup_tims.band.sta",
 }
 
 

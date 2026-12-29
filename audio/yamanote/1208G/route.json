@@ -24,7 +24,7 @@
             "sta": [
                 "JY24_OSK"
             ],
-            "sta_cut": 10.76,
+            "sta_cut": 8.85,
             "time": 0,
             "sta_code": "JY24"
         },
@@ -36,7 +36,7 @@
             "sta": [
                 "JY25_SGW"
             ],
-            "sta_cut": 11.58,
+            "sta_cut": 8.85,
             "time": 3,
             "sta_code": "JY25"
         },
@@ -48,7 +48,7 @@
             "sta": [
                 "JY27"
             ],
-            "sta_cut": 11.55,
+            "sta_cut": 8.85,
             "time": 3,
             "sta_code": "JY27"
         },
@@ -60,7 +60,7 @@
             "sta": [
                 "JY28_HMC"
             ],
-            "sta_cut": 11.6,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY28"
         },
@@ -72,7 +72,7 @@
             "sta": [
                 "JY29_SMB"
             ],
-            "sta_cut": 16.0,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY29"
         },
@@ -84,7 +84,7 @@
             "sta": [
                 "JY30"
             ],
-            "sta_cut": 8.45,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY30"
         },
@@ -96,7 +96,7 @@
             "sta": [
                 "JY01_TYO"
             ],
-            "sta_cut": 7.1,
+            "sta_cut": 8.85,
             "dest": "上野･池袋",
             "time": 2,
             "sta_code": "JY01"
@@ -121,7 +121,7 @@
             "sta": [
                 "JY03_AKB"
             ],
-            "sta_cut": 7.39,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY03"
         },
@@ -133,7 +133,7 @@
             "sta": [
                 "JY04"
             ],
-            "sta_cut": 11.1,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY04"
         },
@@ -145,7 +145,7 @@
             "sta": [
                 "JY05_UEN"
             ],
-            "sta_cut": 11.33,
+            "sta_cut": 8.85,
             "dest": "池袋･新宿",
             "time": 2,
             "sta_code": "JY05"
@@ -182,7 +182,7 @@
             "sta": [
                 "JY08"
             ],
-            "sta_cut": 11.2,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY08"
         },
@@ -279,7 +279,7 @@
             "sta": [
                 "JY16"
             ],
-            "sta_cut": 7.75,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY16"
         },
@@ -291,7 +291,7 @@
             "sta": [
                 "JY17_SJK"
             ],
-            "sta_cut": 8.4,
+            "sta_cut": 8.85,
             "dest": "渋谷･品川",
             "time": 2,
             "sta_code": "JY17"
@@ -304,7 +304,7 @@
             "sta": [
                 "JY18"
             ],
-            "sta_cut": 11.4,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY18"
         },
@@ -316,7 +316,7 @@
             "sta": [
                 "JY19"
             ],
-            "sta_cut": 11.08,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY19"
         },
@@ -328,7 +328,7 @@
             "sta": [
                 "JY20_SBY"
             ],
-            "sta_cut": 12.91,
+            "sta_cut": 8.85,
             "dest": "品川･東京",
             "time": 2,
             "sta_code": "JY20"
@@ -353,7 +353,7 @@
             "sta": [
                 "JY22"
             ],
-            "sta_cut": 10.06,
+            "sta_cut": 8.85,
             "time": 3,
             "sta_code": "JY22"
         },
@@ -365,7 +365,7 @@
             "sta": [
                 "JY23"
             ],
-            "sta_cut": 8.72,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY23"
         },
@@ -377,7 +377,7 @@
             "sta": [
                 "JY24_OSK"
             ],
-            "sta_cut": 10.76,
+            "sta_cut": 8.85,
             "time": 2,
             "sta_code": "JY24"
         }
