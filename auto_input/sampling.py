@@ -35,6 +35,7 @@ import numpy as np
 from .hud_layout import DOWNSCALE_PROFILE
 from .ocr import (
     classify_badge_state,
+    read_clock,
     read_countdown,
     read_distance,
     read_speed,
@@ -171,6 +172,10 @@ class Reading:
 
     countdown_s: Optional[int] = None
     countdown_score: float = 0.0
+    to_next_s: Optional[int] = None
+    to_next_score: float = 0.0
+    game_clock: Optional[str] = None
+    game_clock_score: float = 0.0
 
     # Pre-guard reader output (diagnostic only).
     raw_speed: Optional[int] = None
@@ -273,6 +278,7 @@ def read_hud(
     sl_cell = crop(frame_bgra, hud, profile.speed_limit_value_bbox)
     b_cell = crop(frame_bgra, hud, profile.badge_bbox)
     cd_cell = crop(frame_bgra, hud, profile.countdown_value_bbox)
+    clk_cell = crop(frame_bgra, hud, profile.clock_value_bbox)
 
     badge, b_diff, b_via, b_level = classify_badge_state(b_cell, badge_anchors)
     s_val, s_raw, s_score = read_speed(s_cell, templates, seg=seg)
@@ -288,12 +294,17 @@ def read_hud(
     offset_raw, _, offset_score = read_stopping_offset(d_cell, templates, seg=seg)
     offset_val = accept_stopping_offset(offset_raw, badge)
     sl_val, _, sl_score = read_speed_limit(sl_cell, templates, seg=seg, red_templates=red_templates)
-    # Row 2 only shows departure countdown ("発車まで" / "To Departure") while STOPPED;
-    # while MOVING it shows time-to-next-station, so gate on badge == "STOPPED".
+    # Row 1 shows in-game clock (H:MM:SS / HH:MM:SS) continuously.
+    clk_val, clk_score = read_clock(clk_cell, templates, seg=seg)
+    # Row 2 shows departure countdown ("発車まで" / "To Departure") while STOPPED,
+    # and time-to-next-station ("次駅まで" / "To Next Sta") while MOVING.
+    # Ignore while PASSING so passing-station timers don't overwrite stopping-station ETA.
+    cd_val, cd_score = None, 0.0
+    to_next_val, to_next_score = None, 0.0
     if badge == "STOPPED":
         cd_val, _, cd_score = read_countdown(cd_cell, templates, seg=seg)
-    else:
-        cd_val, cd_score = None, 0.0
+    elif badge == "MOVING":
+        to_next_val, _, to_next_score = read_countdown(cd_cell, templates, seg=seg)
 
     raw_speed, raw_distance, raw_limit = s_val, d_val, sl_val
 
@@ -325,6 +336,10 @@ def read_hud(
         speed_limit_score=sl_score,
         countdown_s=cd_val,
         countdown_score=cd_score,
+        to_next_s=to_next_val,
+        to_next_score=to_next_score,
+        game_clock=clk_val,
+        game_clock_score=clk_score,
         raw_speed=raw_speed,
         raw_distance=raw_distance,
         raw_stopping_offset_cm=offset_raw,

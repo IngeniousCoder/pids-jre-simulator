@@ -124,6 +124,7 @@ Recorded at collection time for `602H` only; the original 53 files predate that 
 - **Name:** 総武線快速 / Sōbu Rapid Line (shares a physical line with the Yokosuka Line; `lines.json` slug `yokosuka_sobu`, variants `sobu` + `yokosuka`)
 - **Diagrams:** `0627F` (快速, 東京 → 千葉), `1217F` (快速, 東京 → 成田空港)
 - **JO `0627F` PA source:** all 14 `*-0627F.mp3` clips cut from [【車内放送・235ROM】JR総武快速線 快速 千葉行｜東京→千葉](https://www.youtube.com/watch?v=J96-K_uxa5s).
+- **JO `JRE-IKST-015-02` STA source:** `jre-ikst-015-02.mp3` (used at 東京, 新日本橋, 馬喰町, 錦糸町, 新小岩, 市川, 船橋, 津田沼, 稲毛 on `0627F` and `1217F`) extracted from [【良音質】首都圏4-1番 JRE-IKST-015-02（横須賀線上り・総武快速線下り汎用）](https://www.youtube.com/watch?v=BDsdgxECcho).
 - **IRL:** physical through-service 久里浜 → 東京 (Yokosuka portion) → 成田空港 (Sōbu Rapid + Narita Line continuation). LCD shows combined journey with pre-Tokyo Yokosuka portion dim/passed.
 - **Sim quirks:**
   - Pre-route Yokosuka stations (横須賀 → 新橋) modeled via `pre_stops` in `route.json`; simulator's active route begins at 東京. See [DATA_FORMAT § pre_stops Array](../docs/DATA_FORMAT.md).

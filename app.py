@@ -263,6 +263,9 @@ class PASimulator:
         self.auto_sta_enabled: bool = True
         self.pending_sta_start: bool = False
         self.pending_sta_stop: bool = False
+        # In-game clock ("HH:MM") and live "To next sta" ETA (seconds, timestamp) from AutoDriver.
+        self.game_clock_str: Optional[str] = None
+        self.pending_live_eta: Optional[tuple[int, float]] = None
 
         # Page Up is EDGE-triggered, unlike Page Down / End which are level-triggered
         # with a wait() throttle. `_next_sta` picks its branch from playback state, so a
@@ -483,6 +486,19 @@ class PASimulator:
             self.clock.tick(FRAME_RATE)
             timestamp = time.time()
 
+            # Sync live in-game "To next sta" ETA into departure_time so all train models
+            # display the game's live countdown and shift downstream ETAs automatically.
+            if getattr(self, "pending_live_eta", None) is not None:
+                to_next_s, eta_ts = self.pending_live_eta
+                self.pending_live_eta = None
+                if not self.state.at_station and 0 <= self.state.curr_stop < len(self.stops):
+                    sched_min = self.stops[self.state.curr_stop].get("time")
+                    if sched_min is not None:
+                        from constants import TIME_SCALE
+
+                        sched_s = float(sched_min) * TIME_SCALE
+                        self.state.departure_time = eta_ts - (sched_s - float(to_next_s))
+
             # Advance skip animation (was inside LowerDisplay; moved here so
             # the display layer stays pure-rendering, mirroring upper).
             self.state.update_skip_progress(timestamp)
@@ -493,7 +509,8 @@ class PASimulator:
             # pure renderers.
             self.scheduler.tick(timestamp, self.state)
 
-            self.upper.draw(time.strftime("%H:%M", time.localtime(timestamp)))
+            clock_str = self.game_clock_str or time.strftime("%H:%M", time.localtime(timestamp))
+            self.upper.draw(clock_str)
 
             # Draw lower display with current time for real-time countdown
             self.lower.draw(timestamp)

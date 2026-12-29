@@ -639,9 +639,14 @@ class _Detector:
             if SPEED_DEPARTURE_KMH <= speed and ceiling_ok:
                 events.append("FIRE_DEPARTURE")
                 self.departure_observed = True
-        # Arrival: level test, gated on badge==MOVING. Skips PASSING (wrong distance ref);
-        # handles PASSING→MOVING with distance already <lead via the level (not crossing) check.
-        if badge == "MOVING" and distance is not None:
+        # Arrival: level test, gated on badge==MOVING. Skips PASSING (wrong distance ref),
+        # AND skips the first MOVING frame immediately after PASSING (prev_badge == "PASSING"):
+        # on the transition frame past a passing station or signal station (e.g. Shin-Koiwa /
+        # Makuhari / Kurosuna), the badge can flip to MOVING before the distance cell refreshes
+        # from the passing waypoint's ~0-150m up to 4400m (or a single-frame PASSING->MOVING
+        # misread occurs while <lead from a passing waypoint). Waiting 1 confirmation poll
+        # ensures the distance belongs to the stopping target.
+        if badge == "MOVING" and self.prev_badge != "PASSING" and distance is not None:
             if not self.arrival_observed and distance <= self.arrival_lead_m:
                 events.append("FIRE_ARRIVAL")
                 self.arrival_observed = True
@@ -803,6 +808,9 @@ class AutoDriver:
     _sta_started_stop: Optional[int] = field(default=None, init=False)
     _sta_stopped_stop: Optional[int] = field(default=None, init=False)
     _sta_start_target: Optional[tuple[int, int]] = field(default=None, init=False)
+    # In-game clock glitch filter: accept a >15min jump only after 2 consecutive identical reads.
+    _last_clock_min: Optional[int] = field(default=None, init=False)
+    _pending_clock_jump: Optional[str] = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         self._detector = _Detector(arrival_lead_m=self.lead_m)
@@ -1255,6 +1263,11 @@ class AutoDriver:
                         _write_event(log_file, f"reentry_{committed.lower()}", self.sim.state.curr_stop, sample_ts)
 
                     self._maybe_auto_sta(badge, r.countdown_s)
+                    self._update_game_clock(r.game_clock)
+                    # Live "To next sta" ETA: only anchor when MOVING (not STOPPED / PASSING)
+                    # and the simulator is actively approaching a stop.
+                    if badge == "MOVING" and r.to_next_s is not None and not self.sim.state.at_station:
+                        self.sim.pending_live_eta = (r.to_next_s, sample_ts)
 
                     # Fast-poll (0.5s) while stopped at a platform or in final approach (<= 150m)
                     # so arrival -> PIDS "arrived" and Auto-STA start/stop land within ~0.5s
@@ -1309,6 +1322,26 @@ class AutoDriver:
                 self._sta_started_stop = curr
                 self.sim.pending_sta_start = True
                 print(f"          [AD] >>> AUTO-STA START (countdown={countdown_s}s <= target {start_s}s)")
+
+    def _update_game_clock(self, game_clock: Optional[str]) -> None:
+        """Push in-game HH:MM to the simulator, rejecting single-frame OCR jumps."""
+        if not game_clock:
+            return
+        hh, mm = int(game_clock[:2]), int(game_clock[3:5])
+        mins = hh * 60 + mm
+        if self._last_clock_min is not None:
+            diff = (mins - self._last_clock_min) % 1440
+            # Normal progression is 0..15 min forward (or small backward jitter <= 2 min).
+            if diff > 15 and diff < 1438:
+                if self._pending_clock_jump == game_clock:
+                    self._pending_clock_jump = None
+                else:
+                    self._pending_clock_jump = game_clock
+                    return
+            else:
+                self._pending_clock_jump = None
+        self._last_clock_min = mins
+        self.sim.game_clock_str = game_clock
 
     def _handle_event(self, event: str) -> None:
         if event == "STOPPED->MOVING":

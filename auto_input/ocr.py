@@ -751,6 +751,69 @@ def read_countdown(cell: np.ndarray, templates: Templates, seg: SegConfig | None
     return mm * 60 + ss, f"{raw[:2]}:{raw[2:]}", min_score
 
 
+CLOCK_MIN_SCORE = 0.72
+
+
+def read_clock(cell: np.ndarray, templates: Templates, seg: SegConfig | None = None) -> tuple[str | None, float]:
+    """Read the row-1 in-game clock cell (H:MM:SS or HH:MM:SS).
+
+    Uses horizontal ink-run projection on the dark-text mask. Digits at 1080p are
+    23–25 px tall while colons `:` are ~18 px tall (4 px wide), so filtering by
+    height (~62% of cell height) cleanly isolates the 5 or 6 digits without needing
+    colon templates. Returns ``("HH:MM", min_score)`` or ``(None, 0.0)``.
+    """
+    _seg = seg or SEG_DEFAULT
+    gray = cell.mean(axis=2)
+    thr = _cell_dark_threshold(cell, _seg)
+    mask = (gray < thr).astype(np.uint8)
+    col_any = mask.any(axis=0)
+
+    runs: list[tuple[int, int]] = []
+    in_run = False
+    start = 0
+    for x, v in enumerate(col_any):
+        if v and not in_run:
+            start = x
+            in_run = True
+        elif not v and in_run:
+            runs.append((start, x))
+            in_run = False
+    if in_run:
+        runs.append((start, len(col_any)))
+
+    min_h = max(12, int(round(cell.shape[0] * 0.62)))
+    digit_glyphs: list[np.ndarray] = []
+    for x0, x1 in runs:
+        ys = np.where(mask[:, x0:x1].any(axis=1))[0]
+        if len(ys) == 0:
+            continue
+        y0, y1 = int(ys[0]), int(ys[-1]) + 1
+        if (y1 - y0) >= min_h and (x1 - x0) >= 3:
+            digit_glyphs.append(mask[y0:y1, x0:x1])
+
+    if len(digit_glyphs) not in (5, 6):
+        return None, 0.0
+
+    chars: list[str] = []
+    scores: list[float] = []
+    for g in digit_glyphs:
+        ch, sc = templates.match(g)
+        chars.append(ch)
+        scores.append(sc)
+
+    min_score = min(scores)
+    raw = "".join(chars)
+    if not raw.isdigit() or min_score < CLOCK_MIN_SCORE:
+        return None, min_score
+    if len(raw) == 5:
+        hh, mm, ss = int(raw[0]), int(raw[1:3]), int(raw[3:5])
+    else:
+        hh, mm, ss = int(raw[:2]), int(raw[2:4]), int(raw[4:6])
+    if hh >= 24 or mm >= 60 or ss >= 60:
+        return None, min_score
+    return f"{hh:02d}:{mm:02d}", min_score
+
+
 # Speed domain grammar. Drivable top speed in JR EAST Train Sim Real is 135 km/h (no
 # line limit exceeds it); reads are accepted up to a small slack ceiling. The common
 # overshoot is a decimal slip: when the decimal-point bbox isn't detected (kerning

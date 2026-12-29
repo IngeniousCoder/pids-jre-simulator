@@ -138,7 +138,7 @@
     "seibu_kokubunji":    {"badges": [{"icon": "_universal"}],            "name_ja": "西武国分寺線", "name_en": "Seibu Kokubunji Line",                                     "category": "non_jr"},
     "seibu_tamako":       {"badges": [{"icon": "_universal"}],            "name_ja": "西武多摩湖線", "name_en": "Seibu Tamako Line",                                        "category": "non_jr"},
     "seibu_tamagawa":     {"badges": [{"icon": "_universal"}],            "name_ja": "西武多摩川線", "name_en": "Seibu Tamagawa Line",                                      "category": "non_jr"},
-    "tobu_noda":          {"badges": [{"icon": "_universal"}],            "name_ja": "東武野田線", "name_en": "Tōbu Noda Line",                                             "category": "non_jr"},
+    "tobu_noda":          {"badges": [{"icon": "_universal"}],            "name_ja": "東武アーバンパークライン", "name_en": "Tōbu Urban Park Line",                           "category": "non_jr"},
     "tobu_nikko":         {"badges": [{"icon": "_universal"}],            "name_ja": "東武日光線", "name_en": "Tōbu Nikkō Line",                                            "category": "non_jr"},
     "tobu_isesaki":       {"badges": [{"icon": "_universal"}],            "name_ja": "東武伊勢崎線", "name_en": "Tōbu Isesaki Line",                                        "category": "non_jr"},
     "new_shuttle":        {"badges": [{"icon": "_universal"}],            "name_ja": "ニューシャトル", "name_en": "New Shuttle",                                            "category": "non_jr"},

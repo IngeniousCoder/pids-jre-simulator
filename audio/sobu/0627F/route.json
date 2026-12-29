@@ -100,10 +100,10 @@
             "name": "東京",
             "pa": [],
             "sta": [
-                "tokyo_4_jr-sh5-1"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO19",
-            "sta_cut": 14.75,
+            "sta_cut": 7.65,
             "time": 0
         },
         {
@@ -112,10 +112,10 @@
                 "tokyo-dep-down-0627F"
             ],
             "sta": [
-                "shin-nihombashi_2_hassha-beru"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO20",
-            "sta_cut": 11.37,
+            "sta_cut": 7.65,
             "time": 2
         },
         {
@@ -124,10 +124,10 @@
                 "shin-nihombashi-dep-down-0627F"
             ],
             "sta": [
-                "bakurocho_2_hassha-beru"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO21",
-            "sta_cut": 5.41,
+            "sta_cut": 7.65,
             "time": 2
         },
         {
@@ -136,10 +136,10 @@
                 "bakurocho-dep-down-0627F"
             ],
             "sta": [
-                "kinshicho_4_gota-del-vient"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO22",
-            "sta_cut": 17.11,
+            "sta_cut": 7.65,
             "time": 4
         },
         {
@@ -149,10 +149,10 @@
                 "shin-koiwa-arr-down-0627F"
             ],
             "sta": [
-                "shin-koiwa_4_gota-del-vient"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO23",
-            "sta_cut": 16.6,
+            "sta_cut": 7.65,
             "time": 4
         },
         {
@@ -162,10 +162,10 @@
                 "ichikawa-arr-down-0627F"
             ],
             "sta": [
-                "ichikawa_4_rakuraku-tetsudo-ryoko"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO24",
-            "sta_cut": 17.3,
+            "sta_cut": 7.65,
             "time": 5
         },
         {
@@ -175,10 +175,10 @@
                 "funabashi-arr-down-0627F"
             ],
             "sta": [
-                "funabashi_4_horidei"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO25",
-            "sta_cut": 18.51,
+            "sta_cut": 7.65,
             "time": 6
         },
         {
@@ -188,10 +188,10 @@
                 "tsudanuma-arr-down-0627F"
             ],
             "sta": [
-                "tsudanuma_1_horidei"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO26",
-            "sta_cut": 18.26,
+            "sta_cut": 7.65,
             "time": 4
         },
         {
@@ -201,10 +201,10 @@
                 "inage-arr-down-0627F"
             ],
             "sta": [
-                "inage_4_horidei"
+                "jre-ikst-015-02"
             ],
             "sta_code": "JO27",
-            "sta_cut": 9.25,
+            "sta_cut": 7.65,
             "time": 6
         },
         {

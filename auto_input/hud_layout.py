@@ -57,6 +57,7 @@ class ResolutionProfile:
     speed_value_bbox: tuple[int, int, int, int]
     speed_limit_value_bbox: tuple[int, int, int, int]
     countdown_value_bbox: tuple[int, int, int, int]
+    clock_value_bbox: tuple[int, int, int, int]
     # Scale relative to 1440p. Used by seg_for_scale() in ocr.py to derive
     # per-resolution segmentation thresholds.
     scale: float
@@ -92,6 +93,7 @@ PROFILE_2560_1440 = ResolutionProfile(
     speed_value_bbox         = (120, 165, 230,  55),
     speed_limit_value_bbox   = (120, 215, 230,  55),
     countdown_value_bbox     = (181,  75, 123,  40),
+    clock_value_bbox         = ( 60,  24, 247,  43),
     scale                    = 1.0,
 )
 # fmt: on
@@ -127,6 +129,7 @@ PROFILE_1920_1080 = ResolutionProfile(
     speed_value_bbox         = _scale_bbox((120, 165, 230,  55), _S),
     speed_limit_value_bbox   = _scale_bbox((120, 215, 230,  55), _S),
     countdown_value_bbox     = _scale_bbox((181,  75, 123,  40), _S),
+    clock_value_bbox         = _scale_bbox(( 60,  24, 247,  43), _S),
     scale                    = _S,
 )
 # fmt: on
@@ -197,6 +200,7 @@ def _interpolate_profile(desktop_w: int, desktop_h: int, view_h: int, bar_y: int
         speed_value_bbox=_scale_bbox((120, 165, 230, 55), s),
         speed_limit_value_bbox=_scale_bbox((120, 215, 230, 55), s),
         countdown_value_bbox=_scale_bbox((181, 75, 123, 40), s),
+        clock_value_bbox=_scale_bbox((60, 24, 247, 43), s),
         scale=s,
         verified=False,
     )

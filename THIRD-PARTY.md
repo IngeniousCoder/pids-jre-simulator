@@ -88,6 +88,9 @@ audio qualify, both mapped file-by-file in `audio/README.md`:
   extracted from [【武蔵野線】JRE-IKST-002 全集](https://www.youtube.com/watch?v=SIEQuOexv08).
 - **Keiyō Line `JRE-IKST-001` departure melodies** (`audio/keiyo/sta/` + Musashino Keiyō section) —
   extracted (melody only, door announcement removed) from [京葉線新汎用メロディ「JRE-IKST-001」全音色音声集](https://www.youtube.com/watch?v=cyQjl3Zjzb8).
+- **Sōbu Rapid Line `JRE-IKST-015-02` departure melody** (`audio/sobu/sta/jre-ikst-015-02.mp3`,
+  東京–稲毛 on `0627F` and `1217F`) — extracted from
+  [【良音質】首都圏4-1番 JRE-IKST-015-02（横須賀線上り・総武快速線下り汎用）](https://www.youtube.com/watch?v=BDsdgxECcho).
 - **Keihin-Tōhoku & Negishi Line `JRE-IKST-007` departure melodies** (`audio/keihin/sta/`,
   southbound `007-02` + Eiraku variant spliced onto existing closing-door announcements) —
   extracted from [【全4種＋2】JRE-IKST-007 京浜東北・根岸線発車メロディー 使用駅一覧](https://www.youtube.com/watch?v=1dEwyuh6Dlg).
