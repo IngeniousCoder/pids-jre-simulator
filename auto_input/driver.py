@@ -84,10 +84,14 @@ LONG_APPROACH_PA_SEC = 40.0
 # Auto-STA departure melody window (seconds remaining on row-2 countdown while STOPPED).
 # Start threshold is rolled randomly in [20, 30]s per stop for realism — if a dwell starts
 # at 00:20 (or lower), countdown <= threshold is immediately true so it starts right away.
-# Hard-stop STA immediately at <= 10s so the game's own closing-door announcement plays cleanly.
+# Hard-stop STA immediately at <= 10s so the game's own closing-door announcement plays cleanly
+# (<= 15s on Yamanote Line JY, where PSDs start closing earlier and doors are shut by 00:10).
 AUTO_STA_START_MIN_S = 20
 AUTO_STA_START_MAX_S = 30
 AUTO_STA_STOP_S = 10
+AUTO_STA_STOP_S_BY_LINE = {
+    "JY": 15,
+}
 
 
 class Layer3State:
@@ -1313,12 +1317,15 @@ class AutoDriver:
         if self._sta_start_target is None or self._sta_start_target[0] != curr:
             self._sta_start_target = (curr, random.randint(AUTO_STA_START_MIN_S, AUTO_STA_START_MAX_S))
         start_s = self._sta_start_target[1]
-        if countdown_s <= AUTO_STA_STOP_S:
+        route_data = getattr(self.sim, "route_data", None) or {}
+        line_code = str(route_data.get("line_code") or "").upper()
+        stop_s = AUTO_STA_STOP_S_BY_LINE.get(line_code, AUTO_STA_STOP_S)
+        if countdown_s <= stop_s:
             if self._sta_stopped_stop != curr:
                 self._sta_stopped_stop = curr
                 self._sta_started_stop = curr
                 self.sim.pending_sta_stop = True
-                print(f"          [AD] >>> AUTO-STA STOP (countdown={countdown_s}s <= {AUTO_STA_STOP_S}s)")
+                print(f"          [AD] >>> AUTO-STA STOP (countdown={countdown_s}s <= {stop_s}s)")
         elif countdown_s <= start_s:
             if self._sta_started_stop != curr:
                 self._sta_started_stop = curr
