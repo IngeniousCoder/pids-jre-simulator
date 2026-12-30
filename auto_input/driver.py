@@ -1251,7 +1251,7 @@ class AutoDriver:
                             if log_file is not None:
                                 _write_event(log_file, "cross_reject", self.sim.state.curr_stop, sample_ts)
                             continue
-                        self._handle_event(ev)
+                        self._handle_event(ev, distance=d_val)
                     # Re-entry (Layer 3 → Layer 2/1 catch-up) runs AFTER the
                     # event loop so it reads the cross-reject-guarded badge and
                     # stands down if a normal fire already succeeded this cycle.
@@ -1295,10 +1295,12 @@ class AutoDriver:
         starting at 00:20 triggers immediately — and hard-stops STA at <= 10s.
         Resets per-stop latches on departure (badge != STOPPED).
         """
-        if badge != "STOPPED":
+        if badge in ("MOVING", "PASSING"):
             self._sta_started_stop = None
             self._sta_stopped_stop = None
             self._sta_start_target = None
+            return
+        if badge != "STOPPED":
             return
         if not getattr(self.sim, "auto_sta_enabled", True):
             return
@@ -1343,7 +1345,7 @@ class AutoDriver:
         self._last_clock_min = mins
         self.sim.game_clock_str = game_clock
 
-    def _handle_event(self, event: str) -> None:
+    def _handle_event(self, event: str, distance: Optional[int] = None) -> None:
         if event == "STOPPED->MOVING":
             print("          [AD] >>> BADGE STOPPED->MOVING (Layer 3 observed-flags reset)")
             return
@@ -1354,7 +1356,7 @@ class AutoDriver:
             self._fire_departure()
             return
         if event == "FIRE_ARRIVAL":
-            self._fire_arrival()
+            self._fire_arrival(distance=distance)
             return
         if event == "FIRE_AT_STATION":
             self._fire_at_station()
@@ -1613,7 +1615,7 @@ class AutoDriver:
                 return k
         return st.curr_stop
 
-    def _fire_arrival(self) -> None:
+    def _fire_arrival(self, distance: Optional[int] = None) -> None:
         # Coupling: arrival is valid only while the app is approaching its target
         # (at_station=False) — that target IS curr_stop, so no segment anchor is
         # needed. If still parked (1C), departure hasn't fired (or hasn't landed
@@ -1628,6 +1630,16 @@ class AutoDriver:
         target = self.sim.stops[curr] if curr < len(self.sim.stops) else None
         if target is None:
             print(f"          [AD] >>> SKIPPED arrival fire (curr_stop {curr} out of range)")
+            return
+
+        # Guard against truncated OCR distance reads (e.g. 48xx -> 48m) right after
+        # departing a multi-minute leg: no >=2 min leg can legitimately be <250m away
+        # within 20s of departure. Unlatch so arrival fires cleanly once truly <=lead.
+        dep_ts = float(getattr(self.sim.state, "departure_time", 0.0) or 0.0)
+        sched_min = target.get("time") or 0
+        if distance is not None and distance < 250 and sched_min >= 2 and dep_ts > 0 and (time.time() - dep_ts) < 20.0:
+            self._detector.arrival_observed = False
+            print(f"          [AD] >>> SKIPPED arrival fire (distance={distance}m right after departure; likely truncated read)")
             return
 
         pa_count = len(target.get("pa", []))

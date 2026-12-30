@@ -27,7 +27,7 @@ diagnostic MUST call this function rather than re-derive it.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace, field
 from typing import Optional
 
 import numpy as np
@@ -281,30 +281,34 @@ def read_hud(
     clk_cell = crop(frame_bgra, hud, profile.clock_value_bbox)
 
     badge, b_diff, b_via, b_level = classify_badge_state(b_cell, badge_anchors)
-    s_val, s_raw, s_score = read_speed(s_cell, templates, seg=seg)
+    # On brightened/HDR captures (badge_level > +15 grey levels above anchors), lift the
+    # Otsu threshold ceiling so dark digits don't thin out and silently drop (e.g. 48xx -> 48).
+    # Normal captures (b_level <= 15) stay at otsu_lift=0.0 (bit-identical to baseline).
+    read_seg = replace(seg, otsu_lift=float(b_level)) if (badge is not None and b_level > 15.0) else seg
+    s_val, s_raw, s_score = read_speed(s_cell, templates, seg=read_seg)
     # Decimal-precision speed for LOG/report only (never a driver decision — those key
     # off the integer). Read against s_raw so a dropped `.0` degrades to None (→ `.0`),
     # never a wrong integer. See read_speed_tenths.
-    s_tenths = read_speed_tenths(s_cell, templates, seg=seg, int_raw=s_raw) if s_val is not None else None
+    s_tenths = read_speed_tenths(s_cell, templates, seg=read_seg, int_raw=s_raw) if s_val is not None else None
     s_decimal = (s_val + s_tenths / 10) if (s_val is not None and s_tenths is not None) else (float(s_val) if s_val is not None else None)
 
     # The DISTANCE cell is shared and self-identifies via colour: dark `Nm` vs green
     # `±Ncm`. Run both readers unconditionally — masks are mutually exclusive.
-    d_val, _, d_score = read_distance(d_cell, templates, seg=seg)
-    offset_raw, _, offset_score = read_stopping_offset(d_cell, templates, seg=seg)
+    d_val, _, d_score = read_distance(d_cell, templates, seg=read_seg)
+    offset_raw, _, offset_score = read_stopping_offset(d_cell, templates, seg=read_seg)
     offset_val = accept_stopping_offset(offset_raw, badge)
-    sl_val, _, sl_score = read_speed_limit(sl_cell, templates, seg=seg, red_templates=red_templates)
+    sl_val, _, sl_score = read_speed_limit(sl_cell, templates, seg=read_seg, red_templates=red_templates)
     # Row 1 shows in-game clock (H:MM:SS / HH:MM:SS) continuously.
-    clk_val, clk_score = read_clock(clk_cell, templates, seg=seg)
+    clk_val, clk_score = read_clock(clk_cell, templates, seg=read_seg)
     # Row 2 shows departure countdown ("発車まで" / "To Departure") while STOPPED,
     # and time-to-next-station ("次駅まで" / "To Next Sta") while MOVING.
     # Ignore while PASSING so passing-station timers don't overwrite stopping-station ETA.
     cd_val, cd_score = None, 0.0
     to_next_val, to_next_score = None, 0.0
     if badge == "STOPPED":
-        cd_val, _, cd_score = read_countdown(cd_cell, templates, seg=seg)
+        cd_val, _, cd_score = read_countdown(cd_cell, templates, seg=read_seg)
     elif badge == "MOVING":
-        to_next_val, _, to_next_score = read_countdown(cd_cell, templates, seg=seg)
+        to_next_val, _, to_next_score = read_countdown(cd_cell, templates, seg=read_seg)
 
     raw_speed, raw_distance, raw_limit = s_val, d_val, sl_val
 

@@ -208,6 +208,10 @@ class SegConfig:
     sign_max_w:       int             = SIGN_MAX_W
     column_text_min:       int             = COLUMN_TEXT_MIN
     red_digit_typical_w:   int             = _TYPICAL_RED_DIGIT_WIDTH
+    # Brightness lift (mean grey above reference anchors, >0 on HDR/brightened displays).
+    # Shifts Otsu clamp bounds upward so lifted captures don't pin at OTSU_CLAMP_HI=100
+    # and silently drop thin digits (e.g. 48xx -> 48, 1157 -> 57; issue #89).
+    otsu_lift:             float           = 0.0
     # fmt: on
 
 
@@ -426,30 +430,34 @@ def _cell_dark_threshold(cell: np.ndarray, seg: "SegConfig | None" = None) -> fl
     unclamped Otsu on an empty cell invents digits out of sensor noise.
     """
     _seg = seg or SEG_DEFAULT
+    lift = max(0.0, float(_seg.otsu_lift))
+    clamp_lo = min(OTSU_CLAMP_LO + lift, 165.0)
+    clamp_hi = min(OTSU_CLAMP_HI + lift, 200.0)
+    fallback = min(DARK_THRESHOLD + lift, 175.0)
     band_top, band_bot = _seg.text_band_y
     band = cell.mean(axis=2)[band_top:band_bot]
     if band.size == 0:
-        return float(DARK_THRESHOLD)
+        return float(fallback)
     lo, hi = float(band.min()), float(band.max())
     if hi - lo < OTSU_MIN_CONTRAST:
-        return float(DARK_THRESHOLD)  # uniform band: no ink to separate
+        return float(fallback)  # uniform band: no ink to separate
     hist, edges = np.histogram(band, bins=64, range=(0.0, 255.0))
     total = hist.sum()
     if total == 0:
-        return float(DARK_THRESHOLD)
+        return float(fallback)
     centers = (edges[:-1] + edges[1:]) / 2.0
     w0 = np.cumsum(hist)
     w1 = total - w0
     valid = (w0 > 0) & (w1 > 0)
     if not valid.any():
-        return float(DARK_THRESHOLD)
+        return float(fallback)
     csum = np.cumsum(hist * centers)
     m0 = np.divide(csum, w0, out=np.zeros_like(csum), where=w0 > 0)
     m1 = np.divide(csum[-1] - csum, w1, out=np.zeros_like(csum), where=w1 > 0)
     between = w0 * w1 * (m0 - m1) ** 2
     between[~valid] = -1.0
     thr = float(centers[int(np.argmax(between))])
-    return float(min(max(thr, OTSU_CLAMP_LO), OTSU_CLAMP_HI))
+    return float(min(max(thr, clamp_lo), clamp_hi))
 
 
 def segment_chars(
